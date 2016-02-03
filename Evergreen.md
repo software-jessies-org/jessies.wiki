@@ -2,7 +2,7 @@
 <br>
 There are also two new guiding principles: accept regular expressions, output diffs.<br>
 <br>
-<p><img src='http://jessies.googlecode.com/svn/evergreen/trunk/www/main-window.png' alt="Evergreen's main window" width='822' height='594'>
+<p><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/evergreen/www/main-window.png' alt="Evergreen's main window" width='822' height='594'>
 
 <h2><a>Features</a></h2>
 
@@ -10,33 +10,33 @@ There are also two new guiding principles: accept regular expressions, output di
 
 <ul><li><p><strong>Open Files Quicker</strong> - Evergreen indexes your project, so you don't have to remember where files are. Or what case your co-worker used ("Hyperlink" or "HyperLink"?). Just type a substring or regular expression that matches what you want [<a href='http://jessies.googlecode.com/svn/evergreen/trunk/www/manual.html#opening-quickly'>full details</a>]. Evergreen updates a list of the matching files as you type (like iTunes):</li></ul>
 
-<p align='center'><img src='http://jessies.googlecode.com/svn/evergreen/trunk/www/open-quickly.png' alt='Open Quickly dialog' width='591' height='322'>
+<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/evergreen/www/open-quickly.png' alt='Open Quickly dialog' width='591' height='322'>
 
 <ul><li><p><strong>Find in Files</strong> - You can also search for files to open based on their content [<a href='http://jessies.googlecode.com/svn/evergreen/trunk/www/manual.html#opening-find'>full details</a>]. Evergreen shows a tree of matches, representing the directory hierarchy. Files containing definitions are marked as such. Searching is done in parallel to take advantage of modern multi-core machines. Search results are automatically updated if anything changes:</li></ul>
 
-<p align='center'><img src='http://jessies.googlecode.com/svn/evergreen/trunk/www/find-in-files.png' alt='Find in Files dialog' width='723' height='502'>
+<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/evergreen/www/find-in-files.png' alt='Find in Files dialog' width='723' height='502'>
 
 <ul><li><p><strong>Find</strong> - You have a fast computer, yet the 'find' function in other editors doesn't take full advantage of that fact. Evergreen, like <tt>less(1)</tt>, highlights all the matches, whether you search with C-F or clicked on a match in the "Find in Files" dialog. Better still, Evergreen highlights all the matches as you type, so you know when you've typed enough (or too much, if you suddenly see there are no matches). Evergreen also lets you move backwards as easily as forwards through the matches: just use C-D to move backwards and C-G to move forwards, both conveniently placed around C-F, which defaults to searching for the currently-selected word. All of this comes together for fluid one-handed searching [<a href='http://jessies.googlecode.com/svn/evergreen/trunk/www/manual.html#editing-find'>full details</a>]. Finally, Evergreen uses marks next to the scroll bar to give you contextual information about how many matches there are, and how they're clustered. You can click on a mark to skip a large clump of uninteresting matches, if you wish:</li></ul>
 
-<p align='center'><img src='http://jessies.googlecode.com/svn/evergreen/trunk/www/find.png' alt='Highlighted find matches' width='748' height='185'>
+<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/evergreen/www/find.png' alt='Highlighted find matches' width='748' height='185'>
 
 <ul><li><p><strong>Spelling Checking for Source Code</strong> - Not only does Evergreen check your spelling as you type, it understands CamelCase words aren't single-word spelling mistakes but compounds of correctly spelled words. In this example, the identifiers have been checked too:</li></ul>
 
-<p align='center'><img src='http://jessies.googlecode.com/svn/evergreen/trunk/www/spelling.png' alt='Spelling checking of code' width='433' height='159'>
+<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/evergreen/www/spelling.png' alt='Spelling checking of code' width='433' height='159'>
 
 <ul><li><p><strong>Exuberant Ctags Support</strong> - Evergreen uses Exuberant Ctags (if installed) to understand the structure of your file [<a href='http://jessies.googlecode.com/svn/evergreen/trunk/www/manual.html#navigation-tags'>full details</a>]. The symbols in the current file are shown as a tree preserving their hierarchy. You can click on an item in the tree to go to the corresponding part of the file. Conversely, as you edit, the item in the tree corresponding to the current caret position is always highlighted.</li></ul>
 
 <p align='center'>
-<img src='http://jessies.googlecode.com/svn/evergreen/trunk/www/tags-panel.png' alt='Tags support' width='197' height='120'>
+<img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/evergreen/www/tags-panel.png' alt='Tags support' width='197' height='120'>
 
 <ul><li><p><strong>Bug Database Links</strong> - References to bugs in your (or others') bug databases are automatically recognized and turned into hyperlinks:</li></ul>
 
 <p align='center'>
-<img src='http://jessies.googlecode.com/svn/evergreen/trunk/www/bug-links.png' alt='Bug database links' width='442' height='261'>
+<img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/evergreen/www/bug-links.png' alt='Bug database links' width='442' height='261'>
 
 <ul><li><p><strong>Find/Replace</strong> - Find/replace functionality in other editors has a habit of being awkward in use. How much better to be able to see all the changes at once, with the results of the substitutions? Hovering over a match shows the captured groups in a tool tip, so you can check your capturing is as you intended [<a href='http://jessies.googlecode.com/svn/evergreen/trunk/www/manual.html#editing-replace'>full details</a>].</li></ul>
 
-<p align='center'><img src='http://jessies.googlecode.com/svn/evergreen/trunk/www/find-replace.png' alt='Find and replace' width='706' height='530'>
+<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/evergreen/www/find-replace.png' alt='Find and replace' width='706' height='530'>
 
 <blockquote><p>(This is the obvious exception to the "output diffs" rule.)</blockquote>
 
