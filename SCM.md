@@ -1,6 +1,4 @@
-<p>SCM is currently unavailable. This is to ensure our compliance with new restrictions in the BitKeeper 4 license. SCM will not return until six months after the last of us stops using BitKeeper.<br>
-<br>
-<p>We're sorry for the inconvenience. In the meantime, our guide to writing good check-in comments remains in its original form below...<br>
+<p>In the light of the release of [the BitKeeper community edition](https://www.bitkeeper.org/), and after consulting with Larry McVoy, [SCM](https://github.com/software-jessies-org/scm) is available again.<br>
 <br>
 <h2>Writing check-in comments</h2>
 
