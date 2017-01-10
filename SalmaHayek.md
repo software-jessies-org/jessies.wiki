@@ -89,7 +89,7 @@ More recent versions of Xcode include an adequate make.<br>
 <h3>Windows</h3>
 
 <p>Windows builds require Cygwin.<br>
-We have more information about <a href='CygwinSetup.md'>CygwinSetup</a> if you're not already using it, and <a href='CygwinProblems.md'>CygwinProblems</a>.<br>
+We have more information about [[CygwinSetup]] if you're not already using it, and [[CygwinProblems]].<br>
 <br>
 <p>To build the Windows installer, you need Microsoft's open source Windows installer compiler, <a href='http://sourceforge.net/projects/wix/'>WiX</a> version 2 or 3, installed and on your path.<br>
 <br>
