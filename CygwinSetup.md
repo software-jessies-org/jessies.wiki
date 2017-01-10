@@ -2,7 +2,7 @@
 
 <p></p>
 
-<p>(See also <a href='CygwinProblems.md'>CygwinProblems</a>.)<br>
+<p>(See also [[CygwinProblems]].)<br>
 <br>
 <h2>What is Cygwin?</h2>
 <p>Cygwin is a Linux-like environment for MS Windows. You can read more about it on the <a href='http://www.cygwin.com'>Cygwin home page</a>, but this page assumes you know what it is and have already decided that you want it. If you're a Unix user and you're stuck with a Windows box, you probably do. It's quite a remarkable hack.<br>
