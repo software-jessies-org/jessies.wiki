@@ -288,4 +288,4 @@ chmod -w ~/.terminator/logs<br>
 <br>
 <h2>I'm having problems with Cygwin!</h2>
 
-<p>We have a page devoted to <a href='CygwinSetup.md'>CygwinSetup</a> and another about <a href='CygwinProblems.md'>CygwinProblems</a>, which may help.
+<p>We have a page devoted to [[CygwinSetup]] and another about [[CygwinProblems]], which may help.
