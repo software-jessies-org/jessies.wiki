@@ -2,7 +2,7 @@
 
 <p></p>
 
-<p>(See also <a href='CygwinSetup.md'>CygwinSetup</a>.)<br>
+<p>(See also [[CygwinSetup]].)<br>
 <br>
 <h2>bash immediately and continually crashes on starting Terminator, or spins after a cd</h2>
 
