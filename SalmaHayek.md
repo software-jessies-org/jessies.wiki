@@ -29,28 +29,25 @@ I couldn't think of a <i>good</i> name, so I went for a nice name instead.<br>
 <br>
 <h2><a>Downloads</a> / <a>Building from Source</a></h2>
 
-<p>The <a href='https://code.google.com/p/jessies/source/list'>Changes</a> are available separately.<br>
+<p>The <a href='https://github.com/software-jessies-org/jessies/commits/master'>Changes</a> are available separately.<br>
 <br>
-<p>Anonymous read-only Subversion access is available. Copy and paste these commands to get everything you need:<br>
+<p>Anonymous read-only Git access is available. Copy and paste these commands to get everything you need:<br>
 <br>
 <pre>
-mkdir ~/jessies && cd ~/jessies<br>
-svn checkout http://jessies.googlecode.com/svn/salma-hayek/trunk/ salma-hayek<br>
+git clone https://github.com/software-jessies-org/jessies.git && cd jessies<br>
 make -C salma-hayek<br>
 </pre>
 
 Then you can optionally build our other main projects with:<br>
 <br>
 <pre>
-svn checkout http://jessies.googlecode.com/svn/terminator/trunk/ terminator<br>
 make -C terminator<br>
-svn checkout http://jessies.googlecode.com/svn/terminator/trunk/ evergreen<br>
 make -C evergreen<br>
 </pre>
 
-<p>There's no longer a source distribution, but Subversion makes it easier for you to keep up to date, and makes it easier to submit patches.<br>
+<p>There's no longer a source distribution, but Git makes it easier for you to keep up to date, and makes it easier to submit patches.<br>
 <br>
-<p>If you just want to look, you can <a href='https://code.google.com/p/jessies/source/browse/'>browse the repository</a>.<br>
+<p>If you just want to look, you can <a href='https://github.com/software-jessies-org/jessies'>browse the repository</a>.<br>
 <br>
 <h3>All Platforms</h3>
 
