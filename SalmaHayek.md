@@ -25,10 +25,11 @@ I couldn't think of a <i>good</i> name, so I went for a nice name instead.<br>
 
 <h2><a>Using our Debian package repository</a></h2>
 
-<p>We used to have one of these but code.google.com doesn't support it.<br>
-<p>Nor does github.<br>
-<p>Yeah, we've heard tell of https://bintray.com/ and https://packager.io/pricing.<br>
-<p>Mañana.<br>
+<p>We used to have one of these but code.google.com doesn't support it.
+Nor does github.
+Yeah, we've heard tell of https://bintray.com/ and https://packager.io/pricing.
+Mañana.
+<br>
 <br>
 <h2><a>Downloads</a> / <a>Building from Source</a></h2>
 
