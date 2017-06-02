@@ -8,7 +8,7 @@ For me, today, the most recent offerings are at the top, but I may have told Dri
 | &lt;product&gt;-&lt;version&gt;.&lt;architecture&gt;.msi | a Windows installer |
 | &lt;product&gt;-&lt;version&gt;.&lt;architecture&gt;.tar.gz | the Windows build as a plain tarball |
 | &lt;product&gt;-&lt;version&gt;.zip | a Mac OS X installer |
-| &lt;product&gt;-&lt;version&gt;.pkg | that rarest of beasts, a Solaris installer |
+| SJO&lt;product&gt;_&lt;version&gt;_&lt;architecture&gt;.pkg | that rarest of beasts, a Solaris installer |
 
 The migration from code.google.com was for reasons explained at https://code.google.com/p/support/wiki/DownloadsFAQ.
 <font color='gray'>In the unlikely event that you need them, the old downloads are still available at <a href='https://code.google.com/p/jessies/downloads/list'>https://code.google.com/p/jessies/downloads/list</a>.</font>
