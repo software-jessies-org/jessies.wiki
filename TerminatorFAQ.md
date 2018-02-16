@@ -271,17 +271,12 @@ On a 1 TiB disk, you won't notice the missing 0.5% by the time the spinning rust
 We've been through several disks like this.<br>
 The numbers of changed since before our beards were grey.<br>
 <br>
-<p>Oh, you're in QA?<br>
-Try this in your crontab:<br>
+<p>If you still want to turn logging off (eg because it's a work computer and they do so worry about security), you can find an option in the Preferences dialog available from Terminator's Edit menu, under the Behavior tab.
+<br>
+<p>If you just want to keep things from growing too much (say, because your home directory is on a floppy disk), try this in your crontab:<br>
 <br>
 <pre><code><br>
 @daily find ~/.terminator/logs -mtime +30 | xargs --no-run-if-empty rm<br>
-</code></pre>
-
-<p>If that still doesn't do it for you, then:<br>
-<br>
-<pre><code><br>
-chmod -w ~/.terminator/logs<br>
 </code></pre>
 
 <p>Logging and scrollback are independent.<br>
