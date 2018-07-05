@@ -16,7 +16,7 @@ Here are some of the features unique to Terminator, or which are rare amongst th
 
     Searches stay active until you cancel them, so if you're waiting for some particular output in a great stream of output, this is a really great way to make it blindingly obvious when it appears.
 
-    A screenshot of Terminator on Mac OS, after running `man bash`, and doing a find for `(?i)shell`:
+    A screenshot of Terminator on Mac OS, after running `man bash`, and doing a find for `(?i)shell`:<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/terminator/www/mac-os-man-bash-find.png' alt='The Find dialog on Mac OS'>
 
     Despite the evidence that a pager is running, this is Terminator doing the highlighting --- one of the authors uses `cat(1)` as his pager.
 
@@ -24,7 +24,8 @@ Here are some of the features unique to Terminator, or which are rare amongst th
 
   * **Horizontal Scrolling** - Most terminal emulators wrap text when it intrudes upon the right margin. Terminator doesn't --- it instead provides a horizontal scrollbar when necessary (hold down shift to make your scroll wheel scroll horizontally). This brings clear benefits in terms of readability of program output, or text files sent to the display with `cat(1)`. (We tried both this and Apple-like reflowing of text when you change the window size, and we decided we preferred this. Sadly, we don't have the resources to support two implementations, so reflowing is no longer an option; it's gone from the code.)
 
-  * **Multiple Tabs** - Like tabbed browsing, only with terminals.
+  * **Multiple Tabs** - Like tabbed browsing, only with terminals.<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/terminator/www/win32-tabs.png' alt='Multiple tabs on Windows'>
+
 
   * **Number Reinterpretation** - Terminator will recognize numbers in a variety of bases as the current selection, and add informational menu items to the pop-up menu showing the same number in other bases. No more `man ascii` or resorting to `bc(1)`.
 
@@ -44,7 +45,7 @@ Here are some of the features unique to Terminator, or which are rare amongst th
 
     A user who wants the XON/XOFF behavior -- perhaps because they like to pause the output from commands like `top(1)` -- can use `stty ixon` in their login script to re-enable it. Sadly, we can't just visibly indicate when ^S has stopped output, and provide help in re-starting output, because there's no way to read this aspect of tty state.
 
-  * **Safe Quit** - Terminator knows when you still have processes running, and brings up a dialog rather than just letting those processes die.
+  * **Safe Quit** - Terminator knows when you still have processes running, and brings up a dialog rather than just letting those processes die.<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/terminator/www/linux-top.png' alt='top(1) running on Linux'>
 
   * **UTF-8** - Terminator won't mangle your favorite accented characters, and it copes well with languages such as Greek where there's a mix of normal and wide glyphs.<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/terminator/www/mac-os-greek.png' alt='Greek on Mac OS'>
 
