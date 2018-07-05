@@ -12,13 +12,13 @@ Here are some of the features unique to Terminator, or which are rare amongst th
 
   * **Find** - Terminator provides you with a find function so you can search for text and regular expressions within your terminal (including the scrollback), highlighting them all, in the style of `less(1)`, and offering quick movement to the next or previous match.
 
-> As far as we know, the only other terminal emulator with a find function is Apple's Terminal, and ours is better.
+    As far as we know, the only other terminal emulator with a find function is Apple's Terminal, and ours is better.
 
-> Searches stay active until you cancel them, so if you're waiting for some particular output in a great stream of output, this is a really great way to make it blindingly obvious when it appears.
+    Searches stay active until you cancel them, so if you're waiting for some particular output in a great stream of output, this is a really great way to make it blindingly obvious when it appears.
 
-> A screenshot of Terminator on Mac OS, after running `man bash`, and doing a find for `(?i)shell`:
+    A screenshot of Terminator on Mac OS, after running `man bash`, and doing a find for `(?i)shell`:
 
-> Despite the evidence that a pager is running, this is Terminator doing the highlighting --- one of the authors uses `cat(1)` as his pager.
+    Despite the evidence that a pager is running, this is Terminator doing the highlighting --- one of the authors uses `cat(1)` as his pager.
 
   * **Freedom** - Terminator is released under the GPL.
 
@@ -32,7 +32,7 @@ Here are some of the features unique to Terminator, or which are rare amongst th
 
   * **Portability** - Written mostly in Java, with a small POSIX C++ part (for pseudo-terminal support) and a Ruby invocation script, Terminator should compile out of the box on most modern desktop operating systems. (Pre-built packages are available for most systems, so you don't need to worry about this.)
 
-> Now you can use the same great terminal emulator everywhere!
+    Now you can use the same great terminal emulator everywhere!
 
   * **Proper Tab Character Handling** - Most terminal emulators will translate tab characters into strings of spaces, which is very annoying if you then try to copy/paste a section of text from your terminal into a text editor. Terminator handles tabs properly, remembering where the tabs are and copy/pasting them as tab characters.
 
@@ -42,17 +42,18 @@ Here are some of the features unique to Terminator, or which are rare amongst th
 
   * **Fewer Gotchas** - Terminator automatically turns off XON/XOFF flow control for terminal output. Being able to pause output by typing <sup>S and resume it by typing </sup>Q is much less useful given unlimited scrollback and intelligent vertical scrolling, and mainly leads to confusion when it's accidentally typed by someone who doesn't know about this functionality (or doesn't realize they've activated it). Turning off XON/XOFF allows Bash and Emacs, amongst others, to make use of these keystrokes.
 
-> A user who wants the XON/XOFF behavior -- perhaps because they like to pause the output from commands like `top(1)` -- can use `stty ixon` in their login script to re-enable it. Sadly, we can't just visibly indicate when ^S has stopped output, and provide help in re-starting output, because there's no way to read this aspect of tty state.
+    A user who wants the XON/XOFF behavior -- perhaps because they like to pause the output from commands like `top(1)` -- can use `stty ixon` in their login script to re-enable it. Sadly, we can't just visibly indicate when ^S has stopped output, and provide help in re-starting output, because there's no way to read this aspect of tty state.
 
   * **Safe Quit** - Terminator knows when you still have processes running, and brings up a dialog rather than just letting those processes die.
 
-  * **UTF-8** - Terminator won't mangle your favorite accented characters, and it copes well with languages such as Greek where there's a mix of normal and wide glyphs:
-<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/terminator/www/mac-os-greek.png' alt='Greek on Mac OS'>
-<blockquote>The text is Markus Kuhn's <a href='http://www.cl.cam.ac.uk/~mgk25/ucs/examples/UTF-8-demo.txt'>UTF-8-demo.txt</a> if you want to see what a mess Terminal.app makes of it. (On Mac OS, Terminal.app beats us on Thai, but we're better at Cyrillic, Greek, and Japanese. Results vary between platforms based on availability and suitability of fonts.)</blockquote></li></ul>
+  * **UTF-8** - Terminator won't mangle your favorite accented characters, and it copes well with languages such as Greek where there's a mix of normal and wide glyphs.<p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/terminator/www/mac-os-greek.png' alt='Greek on Mac OS'>
 
-> One side-effect of proper support for variable-width glyphs is that you're not restricted to fixed-width fonts in Terminator, even if the only language you're using is English. GNU readline might get confused about the line length, though.
 
-> Here's a more convincingly terminal-like example of fixed-width English and variable-width Japanese; output from javac(1):
+    The text is Markus Kuhn's <a href='http://www.cl.cam.ac.uk/~mgk25/ucs/examples/UTF-8-demo.txt'>UTF-8-demo.txt</a> if you want to see what a mess Terminal.app makes of it. (On Mac OS, Terminal.app beats us on Thai, but we're better at Cyrillic, Greek, and Japanese. Results vary between platforms based on availability and suitability of fonts.)
+
+    One side-effect of proper support for variable-width glyphs is that you're not restricted to fixed-width fonts in Terminator, even if the only language you're using is English. GNU readline might get confused about the line length, though.
+
+    Here's a more convincingly terminal-like example of fixed-width English and variable-width Japanese; output from javac(1):
 <p align='center'><img src='https://raw.githubusercontent.com/software-jessies-org/jessies/master/terminator/www/javac-jp-monaco.png' alt='Japanese javac(1) output on Mac OS'></li></ul>
 
 
