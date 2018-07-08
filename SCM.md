@@ -1,4 +1,61 @@
-In the light of the release of [the BitKeeper community edition](https://www.bitkeeper.org/), and after consulting with Larry McVoy, [SCM](https://github.com/software-jessies-org/scm) is available again.
+# SCM
+
+> In the light of the release of [the BitKeeper community edition](https://www.bitkeeper.org/), and after consulting with Larry McVoy, [SCM](https://github.com/software-jessies-org/scm) is available again.
+
+**SCM is a cross-platform GPL front-end to revision control systems, able to work with Bazaar, BitKeeper, CVS, Git, Mercurial, and Subversion repositories.**
+
+Most revision control systems don't come with a standard GUI. CVS and Subversion, probably the two most widely-used systems, come with nothing.
+Bazaar, Git, and Mercurial have a really nice history viewers, but nothing much for checking in changes.
+BitKeeper has a decent history viewer and a good tool for checking in changes, but they're both idiosyncratic in design, look disgusting, and are missing little niceties like spelling checking for your comments.
+
+There are a lot of third-party GUI tools, but they tend to be overly complicated to use, not particularly keen to fit in with how you were already working, only work with one revision control system, and don't offer much if anything over the command-line tools.
+
+Some IDEs have good tools for checking in changes and sometimes viewing file history, but their abilities vary wildly, they're usually not cross-platform, and they rarely have any back ends more esoteric than CVS and Subversion.
+
+## Features
+
+SCM is the beginnings of the first good GUI front-end for revision control:
+
+  * **Portable** - SCM is portable across operating systems as well as revision control systems.
+Cygwin/Windows, Linux, Mac OS, and Solaris are all supported operating systems.
+Back ends exist for Bazaar, BitKeeper, CVS, Git, Mercurial, and Subversion.
+
+  * **RevisionTool** - RevisionTool is used to examine a file's revision history.
+It's a local alternative to _cvsweb_ and its relatives, similar to `bk revtool`.
+(Tools like `bzr-gtk`, `gitk`, and `hgk` are the best choice for the non-linear histories of distributed systems.
+Implementing something similar in SCM for better support of the distributed systems is a clear goal.
+Patches welcome!)
+
+    I think a lot of people underestimate the usefulness of a file's revision history.
+    For me it's the main use of a repository.
+    I've never wanted to compile an old version of the source, though that seems to be a folk belief about why revision control is useful.
+    RevisionTool intends to make it easy to answer the interesting questions about your source.
+
+    Here's the annotated view.
+    The list shows all the revisions of the file.
+    The text area shows the check-in comment from the selected revision or revisions.
+    The large scrollable area shows the file with the author and revision information to the left.
+    Lines in blue are from the selected revision, and dotted horizontal rules separate adjacent lines from different revisions.
+    (You can double-click on a line to go to the same line in the revision in which it was introduced.)
+    <p align="center"><img src="https://raw.githubusercontent.com/software-jessies-org/scm/master/www/RevisionTool-annotated.png" width="806" height="630" alt="Viewing annotations">
+
+    Here's the patch view, which is what you see if you select more than one revision in the list of revisions.
+    (You can double-click on a line to go to the appropriate line in the annotated view of the revision in which it was introduced.)
+    <p align="center"><img src="https://raw.githubusercontent.com/software-jessies-org/scm/master/www/RevisionTool-patch.png" width="794" height="622" alt="Viewing patches">
+
+  * **CheckInTool** - CheckInTool is used to check in modifications.
+    It replaces `bzr/cvs/git/hg/svn commit` or `bk citool`.
+    Its main features are that it lets you check in an arbitrary subset of your modified/new files, it doesn't require a separate 'add' step for new files, it checks spelling in your check-in comments, and it shows you what you're about to commit.
+    This is a great way to avoid accidentally checking in stuff you didn't mean to.<p align="center"><img src="https://raw.githubusercontent.com/software-jessies-org/scm/master/www/CheckInTool.png" width="1007" height="486" alt="Committing changes">
+
+  * **No Commitment** - SCM never asks for commitment from you.
+    It doesn't have any kind of set-up process: you can install it anywhere you like.
+    It doesn't need to be taught about your repositories.
+    It won't make any changes to your repositories other than the ones you explicitly ask it to make.
+    It won't splatter junk all over your file system.
+    If you don't like it, just stop using it.
+
+------------
 
 ## Writing check-in comments
 
