@@ -1,6 +1,6 @@
 In the light of the release of [the BitKeeper community edition](https://www.bitkeeper.org/), and after consulting with Larry McVoy, [SCM](https://github.com/software-jessies-org/scm) is available again.
 
-<h2>Writing check-in comments</h2>
+## Writing check-in comments
 
 When you start CheckInTool, it will tell you what to do next.
 The idea is that you check a file you want to commit, then type the comment corresponding to that file, then repeat for all the other files you want to include in the change set.
@@ -11,14 +11,14 @@ The GNU style allows you to repeat a filename if you have more than one thing to
 Another common practice is to show related sub-changes and their relation by writing ellipses between chunks of the story.
 
 Here's an example of the kind of comment SCM will naturally help you write:
-<blockquote><pre>
+```
 src/e/scm/WaitCursor.java: making this a class full of static data and methods
 was stupid. To cope with nested tasks, change it to something you instantiate...<br>
 
 src/e/scm/BlockingWorker.java:
 src/e/scm/PatchView.java:
 src/e/scm/RevisionWindow.java: ...and change all the callers.
-</pre></blockquote>
+```
 
 You can write anything you like, of course, but you'll get less help.
 
@@ -39,7 +39,7 @@ The dialog style of commenting works better, and fits the idea of a change set a
 
 In effect, SCM forces you to write only a change set comment, which it then applies to each file, and to the change set.
 
-<h2><a>Writing <i>good</i> check-in comments</a></h2>
+## Writing _good_ check-in comments
 
 One reason check-in comments are useful is, as Chris Aston always says, it's a safe assumption that "I'm not cleverer today than I was yesterday".
 So if you see something that's wrong, or weird, it's worth trying to find out where it came from.
@@ -53,21 +53,21 @@ I explained above why you should comment the "change set", naming all the files 
 
 Here's a checklist of things you should try to get into a habit of going through in your mind as you write a check-in comment:
 
-<ul><li><b>Bug/defect number</b> - if you have a bug database, reference it. There's likely to be plenty of extra information/dialog in there that shouldn't go to waste. This is why SCM and Edit go out of their way to turn your bug/defect numbers into links.</li></ul>
+  * **Bug/defect number** - if you have a bug database, reference it. There's likely to be plenty of extra information/dialog in there that shouldn't go to waste. This is why SCM and Edit go out of their way to turn your bug/defect numbers into links.
 
-<ul><li><b>Other people involved</b> - if you go under a bus on your way home from work, who else would be worth talking to when it comes to this code? Especially useful if you're doing something as the result of a request without a formal defect number, or as the result of group consensus.</li></ul>
+  * **Other people involved** - if you go under a bus on your way home from work, who else would be worth talking to when it comes to this code? Especially useful if you're doing something as the result of a request without a formal defect number, or as the result of group consensus.
 
-<ul><li><b>Alternatives rejected</b> - we can see what you <i>did</i> implement, but it's often interesting to know why you didn't implement other alternatives. Often this is interesting enough to warrant code comments instead. Especially useful if you're replacing one implementation with another is why the old implementation was no longer suitable.</li></ul>
+  * **Alternatives rejected** - we can see what you _did_ implement, but it's often interesting to know why you didn't implement other alternatives. Often this is interesting enough to warrant code comments instead. Especially useful if you're replacing one implementation with another is why the old implementation was no longer suitable.
 
-<ul><li><b>Known limitations</b> - these should probably be FIXME or TODO comments in the code.</li></ul>
+  * **Known limitations** - these should probably be FIXME or TODO comments in the code.
 
-<ul><li><b>Known performance impact</b> - if you measured the performance impact of your change, say so. Mention the tests and the results.</li></ul>
+  * **Known performance impact** - if you measured the performance impact of your change, say so. Mention the tests and the results.
 
-<ul><li><b>Evidence to support "premature" optimization</b> - if you're introducing an optimization, point to a demonstration that it's useful, or details of the situations in which it's useful. This will discourage others from backing it out rather than fixing it when it's demonstrated to be incorrect.</li></ul>
+  * **Evidence to support "premature" optimization** - if you're introducing an optimization, point to a demonstration that it's useful, or details of the situations in which it's useful. This will discourage others from backing it out rather than fixing it when it's demonstrated to be incorrect.
 
-<ul><li><b>Text of build errors fixed</b> - if you're fixing a build error, include the exact error text to help later reviewers determine whether it's the most appropriate fix or understand your problem so that they don't re-introduce the build error.</li></ul>
+  * **Text of build errors fixed** - if you're fixing a build error, include the exact error text to help later reviewers determine whether it's the most appropriate fix or understand your problem so that they don't re-introduce the build error.
 
-I won't insult you by reminding you that saying <i>what</i> you've done is never as useful as <i>why</i> you did it, though such comments can be useful if you accidentally add/change/remove code you didn't mean to touch.
+I won't insult you by reminding you that saying _what_ you've done is never as useful as _why_ you did it, though such comments can be useful if you accidentally add/change/remove code you didn't mean to touch.
 If it's not mentioned in the check-in comment, that lends credence to the belief that it was a mistake.
 
 I also won't insult you by reminding you that duplication is bad in comments as well as code.
