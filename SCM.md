@@ -4,7 +4,7 @@
 
 **SCM is a cross-platform GPL front-end to revision control systems, able to work with Bazaar, BitKeeper, CVS, Git, Mercurial, and Subversion repositories.**
 
-Most revision control systems don't come with a standard GUI. CVS and Subversion, probably the two most widely-used systems, come with nothing.
+Most revision control systems don't come with a standard GUI. CVS and Subversion, the two most widely-used centralized systems, come with nothing.
 Bazaar, Git, and Mercurial have a really nice history viewers, but nothing much for checking in changes.
 BitKeeper has a decent history viewer and a good tool for checking in changes, but they're both idiosyncratic in design, look disgusting, and are missing little niceties like spelling checking for your comments.
 
