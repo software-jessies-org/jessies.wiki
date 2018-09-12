@@ -69,9 +69,22 @@ Read the Bash manual page for full details of `PS1`, `PROMPT_COMMAND`, or the ad
 Cygwin's default `/etc/profile` includes an escape sequence in `PS1` that sets the window title.
 Bearing in mind the answer to the previous question, if you want to disable this behavior on Cygwin, you will need to override its definition of `PS1`.
 
-## How can I set the window/tab title from Vim?
+## Vim
 
-Add the line `set title` to your `.vimrc` and Vim will put the filename and some other information in the title bar.
+### How can I use the mouse in Vim?
+
+Add these lines to your `~/.vimrc`:
+```
+set ttymouse=sgr
+set mouse=a
+```
+
+### How can I set the window/tab title from Vim?
+
+Add this line to your `~/.vimrc` and Vim will automatically show the filename and some other information in the title bar:
+```
+set title
+```
 
 ## Why doesn't Bash always notice when the window changes size?
 
