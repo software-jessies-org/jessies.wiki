@@ -90,10 +90,12 @@ set title
 
 Add these lines to your `~/.vimrc` to turn on "bracketed paste mode", and Vim will understand the difference between you typing normally, and you pasting stuff in:
 ```
-let &t_BE="\<Esc>[?2004h"
-let &t_BD="\<Esc>[?2004l"
-let &t_PS="\<Esc>[200~"
-let &t_PE="\<Esc>[201~"
+if has("patch-8.0.0210")
+    let &t_BE="\<Esc>[?2004h"
+    let &t_BD="\<Esc>[?2004l"
+    let &t_PS="\<Esc>[200~"
+    let &t_PE="\<Esc>[201~"
+endif
 ```
 
 ## Why doesn't Bash always notice when the window changes size?
