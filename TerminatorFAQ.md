@@ -22,8 +22,6 @@ You can download "Roboto Mono" and "Ubuntu Mono" (the former of which tends to l
 
 On Mac OS, see "Where can I get a nice terminal font?".
 
-Both of our recommendations cover Latin-based European languages, Chinese, Cyrillic, Greek, Japanese, Korean, and Thai.
-
 On Linux, Solaris, and Windows, you'll need to install the operating system's support files for the language or languages you're interested in to be sure that you have sufficient font coverage. The safest choice is then to tell Terminator to use the logical "Monospaced" font, which is actually just a collection of native fonts that attempts to cover most of Unicode.
 
 The exact fonts used by "Monospaced" for the different ranges varies between operating systems. One problem with "Monospaced" on Windows is that the ASCII range will be covered with "Courier New" (Linux and Solaris users will get "Lucida Sans Typewriter"). See <a href='http://java.sun.com/javase/6/docs/technotes/guides/intl/fontconfig.html'>Sun's fontconfig documentation</a> if you want to customize the choices.
