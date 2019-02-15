@@ -14,6 +14,8 @@ For detailed information on working out which is your problem, and how to fix ei
 
 Terminator will try to choose a good fixed-width/monospaced font for you, but it can only choose from what you have installed.
 
+You can download "Roboto Mono" and "Ubuntu Mono" (the latter of which covers more code points, in particular the Unicode box drawing characters) from (fonts.google.com)[https://fonts.google.com/?selection.family=Roboto+Mono|Ubuntu+Mono]. On Linux, unzip them into `~/.fonts`.
+
 On Mac OS, you already have "Menlo", plus the alternatives of Apple's traditional "Monaco" (which doesn't have bold or italic variants) and "Lucida Sans Typewriter".
 
 On Windows, if you have the JRE installed (rather than the JDK), then you may want to rerun the JRE installer and choose "Show advanced options panel" and then "Additional Font and Media Support" so that you get "Lucida Sans Typewriter" installed, otherwise you'll end up with "Courier New", and won't be able to distinguish the letter l from the number 1.
