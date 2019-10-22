@@ -16,7 +16,7 @@ Terminator will try to choose a good fixed-width/monospaced font for you, but it
 
 On Mac OS, you already have "Menlo", plus the alternatives of Apple's traditional "Monaco" (which doesn't have bold or italic variants) and "Lucida Sans Typewriter".
 
-You can download "Roboto Mono" and "Ubuntu Mono" (the former of which tends to look better, but the latter of which covers far more code points, in particular the Unicode box drawing characters) from (fonts.google.com)[https://fonts.google.com/?selection.family=Roboto+Mono|Ubuntu+Mono]. On Linux, unzip them into `~/.fonts`.
+You can download "Roboto Mono" and "Ubuntu Mono" (the former of which tends to look better, but the latter of which covers far more code points, in particular the Unicode box drawing characters) from [fonts.google.com](https://fonts.google.com/?selection.family=Roboto+Mono|Ubuntu+Mono). On Linux, unzip them into `~/.fonts`.
 
 ## Where can I get a nice terminal font for languages other than English?
 
