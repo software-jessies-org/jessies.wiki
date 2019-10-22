@@ -6,7 +6,7 @@ Ubuntu is a Debian-based GNU/Linux distribution. You can read more about it on t
 
 ## Installation
 
-Install Ubuntu 7.04 or later from the live CD. The rest of this document, unless otherwise stated, applies specifically to this release.
+Install Ubuntu 18.04 LTS or later. The rest of this document, unless otherwise stated, applies specifically to this release.
 
 ## Development packages
 
