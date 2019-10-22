@@ -15,9 +15,6 @@ Ubuntu is primarily aimed at users, and is missing many of the packages develope
 # For remote use via SSH:
 sudo apt-get -y install openssh-server
 
-# For version control:
-sudo apt-get -y install bzr cvs mercurial subversion
-
 # For general development:
 sudo apt-get -y install build-essential make ruby ri g++
 # For X11 development:
@@ -42,9 +39,8 @@ sudo apt-get -y install manpages-dev glibc-doc
 
 For Java, you can use the Ubuntu package:
 ```
-sudo apt-get -y install sun-java6-jdk
+sudo apt-get -y install default-jdk
 ```
-If you're really serious about your JDKs, <a href="/salma-hayek/">salma-hayek</a> contains a script that will download the latest weekly JDK7 build from Sun.
 
 ## Configuration
 
