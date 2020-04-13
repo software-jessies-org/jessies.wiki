@@ -55,7 +55,7 @@ There are also two new guiding principles: accept regular expressions, output di
 Feel free to visit or join the <a href='http://groups.google.com/group/evergreen-users/'>evergreen-users</a> group.
 
 ## Building from Source
-See <a href='SalmaHayek.md'>SalmaHayek</a>.
+See <a href='SalmaHayek'>SalmaHayek</a>.
 
 ## Authors
 
