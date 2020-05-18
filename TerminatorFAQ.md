@@ -1,6 +1,6 @@
 ## This is _not_ GNOME Terminator
 
-jessies.org's Terminator is not Chris Jones's <a href='http://www.tenshu.net/p/terminator/'>Terminator</a>, sometimes known as <a href='http://www.ohloh.net/p/gnome-terminator'>GNOME Terminator</a>.  Ours is a completely unrelated terminal emulator that was using the same lame name <a href='https://answers.launchpad.net/terminator/+question/25861'>first</a>.
+jessies.org's Terminator is not Chris Jones's <a href='https://github.com/gnome-terminator/terminator'>Terminator</a>, sometimes known as <a href='http://www.ohloh.net/p/gnome-terminator'>GNOME Terminator</a>.  Ours is a completely unrelated terminal emulator that was using the same lame name <a href='https://answers.launchpad.net/terminator/+question/25861'>first</a>.
 
 Similarly, `$HOME/.config/terminator/config` is not our configuration file.  We don't support splitting windows.
 
