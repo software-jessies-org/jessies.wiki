@@ -274,7 +274,7 @@ Icons for abstract classes or methods are hollow.
 
 <p>Additionally, Evergreen will try to read <tt>/usr/lib/software.jessies.org/evergreen/evergreen.properties</tt> and then <tt>/usr/local/software.jessies.org/evergreen/evergreen.properties</tt> to pick up system-wide configuration. Your user-specific configuration is read last, so your settings override anything else.
 
-<p>There is a [list of supported properties](EvergreenProperties).
+<p>There is a <a href="EvergreenProperties">list of supported properties</a>.
 
 <h3><a name="configuration-indexing">Advanced Indexing</a></h3>
 
