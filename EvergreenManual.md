@@ -77,10 +77,6 @@
 
 <p>Files that seem to contain a definition for the search term will have their name shown in bold in the results, so the definition stands out from the uses.
 
-<h3><a name="opening-import">Open Import</a></h3>
-
-<p>To open a file corresponding to an import (<tt>#include</tt> in C++, <tt>import</tt> in Java, and so forth), position the caret on the line, or select the filename part of the line, and choose "File" > "Open Import...", accessible from the keyboard with control-shift-o. Note: this functionality does not understand your build rules, and may not open the file your compiler will actually use.
-
 <h3><a name="opening-new">Creating a New File</a></h3>
 
 <p>To create and open a new "File" > "New File...", accessible from the keyboard with control-n. A dialog will prompt you for a pathname, defaulting to the directory containing the current file (or the root of the workspace if there is no current file).
@@ -312,10 +308,6 @@ Note that we use the file type mode's name ("XML") rather than, say, the specifi
 <h3><a name="configuration-boilerplate">Boilerplate Generation</a></h3>
 
 <p>You can set the <tt>boilerplateGenerator</tt> property to point to your own script. Use <tt>/usr/bin/evergreen-boilerplate-generator</tt> as a template, but don't be tempted to edit it in place, because it will be overwritten each time you install a newer version of Evergreen. Note that currently, a single script must handle all file types (though you could make that script call solely responsible for deciding which of a variety of other scripts to call to handle the current case).
-
-<h3><a name="configuration-imports">Import Paths</a></h3>
-
-<p>You can set the import path used by "Open Import" for any file type. Say you have a local copy of the JDK sources in <tt>/usr/java/src/</tt>, you could set <tt>Java.importPath=/usr/java/src/</tt> to search there. As with lint checkers above, use the file type mode's name.
 
 <h3><a name="configuration-margins">Right-hand Margins</a></h3>
 
