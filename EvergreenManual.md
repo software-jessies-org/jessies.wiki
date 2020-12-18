@@ -45,13 +45,13 @@
 
 <h3><a name="workspaces-indexing">Workspace Indexing</a></h3>
 
-<p>One reason why Evergreen asks you to name workspaces up front is that it indexes all the source files. It doesn't index their content, just their names. The index is updated when you start Evergreen, if the root directory of a workspace is modified (that is, either a modification in the real directory on the file system, or the workspace root is changed to point to another directory), or if you manually ask for a rescan.
+<p>One reason why Evergreen asks you to name workspaces up front is that it indexes all the source files. It doesn't index their content, just their names. The index is updated when you start Evergreen, and when you manually ask for a rescan. Additionally, if your operating system supports applications being notified of filesystem changes, any pertinent changes within the workspace will trigger a partial rescan. Note that such support may vary by filesystem - for example, normal filesystems on Linux support this, but some Fuse-based filesystems do not.
 
 <p>To ask Evergreen to rescan a workspace, select that workspace and choose "Workspace" > "Rescan Files" from the menu. This option is also available by right-clicking on a workspace's tab.
 
 <p>Any dialog whose functionality relies on the index will also offer a "Rescan" button, accessible from the keyboard with alt-r.
 
-<p>When indexing, symbolic links are ignored. A symbolic link to a file won't be added to the index. A symbolic link to a directory won't be followed. For links within your workspace, this means (barring hard links) that each file has a unique name, reducing clutter when displaying search results and the like. For links outside your workspace, this means you'll need to find an alternative way of expressing what you mean. You might find the idea in the previous paragraph about creating a parent directory to collect various sub-projects together useful if you were using symbolic links for this purpose.
+<p>When indexing, symbolic links are followed, even if they point outside the workspace directory. This can be useful when working on a few small parts of a very large source tree, as it allows you to use symlinks to map certain sub-trees into an Evergreen workspace, while avoiding the cost of a recursive scan of the entire tree.
 
 <p>There's more about <a href="#configuration-indexing">configuring indexing</a> later.
 
@@ -63,9 +63,9 @@
 
 <p>To open a file by name, choose "File" > "Open Quickly..." from the menu, accessible from the keyboard with control-o. This option is also available by right-clicking in a file.
 
-<p>The Open Quickly dialog shows a list of the files under the workspace root whose names match the <a href="#regexps">regular expression</a> you type. The list of matches updates as you type, and you can stop when you see what you want. Hitting return will open any selected files in the list, and you can use the mouse or hit tab to move focus into the list and keep using the keyboard to edit the selection (which generally feels quicker than either using the mouse or refining your regular expression until the file you want is the one selected).
+<p>The Open Quickly dialog shows the files in the workspace whose names match the <a href="#regexps">regular expression</a> you type. Hitting return will open any selected files in the list.
 
-<p>If you Open Quickly with a non-empty selection, the regular expression will default to the contents of the selection. This is handy if you select the name of a class, say, and know that it's stored in a file with a matching name.
+<p>If you Open Quickly with a non-empty selection, the regular expression will default to the contents of the selection. This is handy if you select the name of a Java class, say, and know that it's stored in a file with a matching name.
 
 <h3><a name="opening-find">Find in Files</a></h3>
 
@@ -88,10 +88,6 @@
 <p>If the file already exists, you're alerted to the fact and the file is opened anyway. Otherwise, the file is created.
 
 <p>The script <tt>evergreen-boilerplate-generator</tt> is run to automatically fill the new file with default content (such as the basic "public class X { }" boilerplate in Java). There's more on <a href="#configuration-boilerplate">configuring boilerplate generation</a> later.
-
-<h3><a name="opening-open">Open</a></h3>
-
-<p>Finally, to open a file that for some reason isn't indexed, choose "File" > "Open" to get your platform's usual open dialog. This is very rarely useful; if you use it more than once per year, something's wrong.
 
 <h2><a name="regexps">Regular Expressions</a></h2>
 
