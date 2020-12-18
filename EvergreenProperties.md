@@ -110,7 +110,7 @@ C++.linkRegexp.(TODO(\w+))=http://people.hr.example.com/?username=%s
 If your regexp does not contain at least one matching group, no links will
 show up, and you'll get a lot of spammy log messages. If it contains only one
 matching group, the hyperlink will link to the
-[Error: Group Count](#error_group_count) section on this page.
+[Error: Group Count](#error-group-count) section on this page.
 
 
 ## Languages
@@ -148,7 +148,7 @@ grep 'public static final FileType' salma-hayek/src/e/ptextarea/FileType.java \
 *   XML
 
 
-## Error: Group Count {#error_group_count}
+## Error: Group Count
 
 If you were sent here by a link you tried to configure in Evergreen, then this
 message is to let you know that the syntax of your regular expression isn't
