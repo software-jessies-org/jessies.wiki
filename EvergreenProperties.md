@@ -35,6 +35,9 @@ config directory. To open the properties file, do one of the following:
     script in the Evergreen directory.
 *   `saveHook` - Program to run after a file is saved from Evergreen. The
     program will be run with the saved filename as argument.
+*   `default.linkRegexp.<regexp>=<link>` - Language-agnostic rule for
+    highlighting specific patterns as hyperlinks (eg links to bug databases).
+    See the [link regexps section](#link_regexp) for details.
 
 
 ### FileType-Specific
@@ -49,6 +52,9 @@ margin for C++, but 100 chars for Java.
 *   `<language>.lintChecker` - Program to run when the user selects the
     `Check For Lint` built-in tool. The program will be run with the filename as
     argument.
+*   `<language>.linkRegexp.<regexp>=<link>` - Language-specific rule for
+    highlighting specific patterns as hyperlinks (eg links to bug databases).
+    See the [link regexps section](#link_regexp) for details.
 
 
 ### Build Tools
@@ -64,6 +70,47 @@ script to run by setting a property:
 
 *   `build.<filename>` - The command to run when the build action is invoked,
     and `<filename>` is present in the directory (or in a parent directory).
+
+
+### Link Regexps {#link_regexp}
+
+Evergreen allows you to configure language-specific and -agnostic regexp
+patterns which, when matched, highlight the selected text and turn it into a
+hyperlink.
+
+Such links will only be effective when within a comment (or in a plain text
+document).
+
+Each regexp *must* contain at least two capturing groups. The first group
+identifies the part of the text to be highlighted as a link (and is usually
+the entire matching text). The second group matches the part of the text to
+be substituted into the URL.
+
+For example, if we work at a company where bugs are generally referred to using
+the pattern "bug:12345", and the corresponding bug database link would be
+http://bugzrus.example.com/bugid=12345, then we might add the rule:
+
+```
+default.linkRegexp.(bug:(\d+))=http://bugzrus.example.com/bugid=%s
+```
+
+The outer set of parentheses show that we want the entire "bug:12345" to be
+linked; the inner set identify one or more digits, and will form matching group
+2. The value is a partial URL, with a "%s" to show where group 2 ("12345") is
+to be substituted.
+
+Of course, this is not restricted to bug databases; you could also provide
+easy lookups for colleagues who've left TODO messages in code. For example, if
+we were to do this only in C++ code, we could write:
+
+```
+C++.linkRegexp.(TODO(\w+))=http://people.hr.example.com/?username=%s
+```
+
+If your regexp does not contain at least one matching group, no links will
+show up, and you'll get a lot of spammy log messages. If it contains only one
+matching group, the hyperlink will link to the
+[Error: Group Count](#error_group_count) section on this page.
 
 
 ## Languages
@@ -99,3 +146,14 @@ grep 'public static final FileType' salma-hayek/src/e/ptextarea/FileType.java \
 *   Rust
 *   VHDL
 *   XML
+
+
+## Error: Group Count {#error_group_count}
+
+If you were sent here by a link you tried to configure in Evergreen, then this
+message is to let you know that the syntax of your regular expression isn't
+quite enough for what we need. The regexp must contain *two* capturing groups.
+The first capturing group is the part of the text that should be highlighted;
+the second is the part which is substituted into the URL.
+
+Please see the examples in the [link regexps section](#link_regexp).
