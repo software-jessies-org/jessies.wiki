@@ -274,6 +274,8 @@ Icons for abstract classes or methods are hollow.
 
 <p>Additionally, Evergreen will try to read <tt>/usr/lib/software.jessies.org/evergreen/evergreen.properties</tt> and then <tt>/usr/local/software.jessies.org/evergreen/evergreen.properties</tt> to pick up system-wide configuration. Your user-specific configuration is read last, so your settings override anything else.
 
+<p>There is a [list of supported properties](EvergreenProperties).
+
 <h3><a name="configuration-indexing">Advanced Indexing</a></h3>
 
 <p>If Evergreen finds an executable called <tt>echo-local-directories-evergreen-should-not-index</tt> on your path, it will be run at start-up.
