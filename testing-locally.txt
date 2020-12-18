@@ -1,0 +1,21 @@
+This file is not part of the jessies wiki. Its purpose it to store helpful
+advice on testing the files before pushing them live.
+
+
+On Linux
+~~~~~~~~
+As of 2020-12-18, a good way of testing locally is to use 'grip'.
+
+$ sudo apt-get install grip
+
+Then cd into the jessies.wiki directory, and run:
+
+$ grip . 12345
+
+It'll start up, and then print a link to "http://localhost:12345/
+It reloads files whenever necessary, so there's no need to keep restarting it.
+
+
+On Other Platforms
+~~~~~~~~~~~~~~~~~~
+Please add your useful hints here.
