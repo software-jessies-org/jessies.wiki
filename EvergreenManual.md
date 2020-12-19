@@ -30,7 +30,7 @@ grep '^##' EvergreenManual.md | (while read line; do
     line="${line##\#}"
   done
   line="${line##\#\# }"
-  link=$(echo "$line" | sed -e 's/[\(\)]//g' | tr 'A-Z _' 'a-z--')
+  link=$(echo "$line" | sed -e 's/[\(\)\/]//g' | tr 'A-Z _' 'a-z--')
   echo "*   [$line](#$link)"
 done)
 
@@ -54,7 +54,7 @@ doesn't do that.
 *   [Selection](#selection)
 *   [Editing](#editing)
     *   [Basic Editing](#basic-editing)
-    *   [Find/Replace](#find/replace)
+    *   [Find/Replace](#findreplace)
     *   [Indentation](#indentation)
     *   [Sorting](#sorting)
 *   [Windows](#windows)
@@ -77,6 +77,7 @@ doesn't do that.
     *   [Right-hand Margins](#right-hand-margins)
     *   [Build Tools](#build-tools)
     *   [External Tools](#external-tools)
+
 
 ## Workspaces
 
@@ -106,8 +107,8 @@ customize the workspace's name, and maybe choose a custom build target
 (described later).
 
 Each workspace gets a tab. You can switch between workspaces by clicking
-on the tab or, for the first ten workspaces, jump to the <i>n</i>th
-workspace with alt-<i>n</i> (where <i>n</i> goes from 1 to 9 and then
+on the tab or, for the first ten workspaces, jump to the _n_ th
+workspace with alt-_n_ (where _n_ goes from 1 to 9 and then
 to 0, so that keyboard order matches tab order). You can also move to
 the previous and next workspaces from the keyboard with control-shift-[
 and control-shift-].
@@ -386,7 +387,7 @@ To perform a find and replace operation on the current file, choose
 
 The replacement string in the "Replace With:" field can either be a
 simple literal, or can refer to the capturing groups in the "Find:"
-regular expression using `$<i>n</i>` where `<i>n</i>` is the index of
+regular expression using `$n` where `n` is the index of
 the capturing group, starting with `$1`. (Whether or not your regular
 expression contains capturing groups, `$0` always refers to the entire
 match.)
@@ -532,13 +533,13 @@ editor that takes arguments.
 
 ### Creating a new Workspace
 
-Use `evergreen --new-workspace <i>root</i> <i>name</i>` to create a
+Use `evergreen --new-workspace <root> <name>` to create a
 workspace with the given root directory and name.
 
 
 ### Closing a Workspace
 
-Use `evergreen --close-workspace <i>name</i>` to close the workspace
+Use `evergreen --close-workspace <name>` to close the workspace
 with the given name.
 
 
@@ -590,7 +591,7 @@ are available by setting 'properties'. These are read from the
 `~/.e.edit.Edit/evergreen.properties` file. If you want to keep your local
 modifications separate, or share them more conveniently, you can include
 other files. Say you have a `/home/enh/config/evergreen.properties`
-file, just add a line `&lt;/home/enh/config/evergreen.properties` to
+file, just add a line `</home/enh/config/evergreen.properties` to
 the main file.
 
 Additionally, Evergreen will try to read
@@ -678,7 +679,7 @@ You can tell Evergreen to draw a right-hand margin at any column position
 (when using a fixed font) on a per-file-type basis. To set the margin to
 132 columns for Java, say, set `Java.margin=132`. As with lint checkers
 above, use the file type mode's name. As an extension, you can set
-`default.margin` to cover all file types <i>except</i> those you've
+`default.margin` to cover all file types _except_ those you've
 explicitly set. As a further extension, you can set the margin to -1 to
 disable the margin for the file type in question (or "default").
 
@@ -686,7 +687,7 @@ disable the margin for the file type in question (or "default").
 ### Build Tools
 
 If you don't use make(1) or ant(1), Evergreen has limited support for
-alternatives. You can set the `build.<i>file</i>=<i>tool</i>` properties
+alternatives. You can set the `build.<file>=<tool>` properties
 to educate it.
 
 For example, to add support for calling mk(1) when Evergreen finds a
@@ -719,13 +720,13 @@ configuration.
 
 Each file is parsed as a newline-separated sequence of key=value pairs.
 
-A file containing just the line `name=&lt;separator&gt;` will appear as
+A file containing just the line `name=<separator>` will appear as
 a separator.
 
 The minimum information needed for an actual tool is a name and a
 command. You can add a keyboard equivalent if you like, either a function
 key or a single character; in the latter case, the keystroke will be
-control-shift-<i>letter</i>. To add a mnemonic, insert an underscore
+control-shift-_letter_. To add a mnemonic, insert an underscore
 before the relevant character in the name property.
 
 All tools and separators appear on the "Tools" menu. There's plenty of
@@ -767,7 +768,7 @@ Here's how you'd make control-shift-e insert the current date (with mnemonic 'D'
 
 ```
 name=Insert _Date
-command=&lt;date --iso
+command=<date --iso
 keyboardEquivalent=e
 ```
 
