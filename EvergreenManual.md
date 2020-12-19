@@ -1,375 +1,783 @@
-<!--FIXME: Screenshots. This is pretty dry material, and it would probably be easier to follow (and easier on the eye) if we had some screenshots. At least one for every dialog. -->
-<!--FIXME: CSS cleverness to mark up and visually distinguish keystrokes and menu options? -->
-<!--FIXME: Is there a better way to deal with keystroke differences between platforms? A big table at the end, with a column for each platform? That would be a useful reference anyway. -->
+<!-- FIXME: Screenshots. This is pretty dry material, and it would probably be easier to follow (and easier on the eye) if we had some screenshots. At least one for every dialog. -->
+<!-- FIXME: CSS cleverness to mark up and visually distinguish keystrokes and menu options? -->
+<!-- FIXME: Is there a better way to deal with keystroke differences between platforms? A big table at the end, with a column for each platform? That would be a useful reference anyway. -->
+
+<!-- Anyone can edit this file, but try to follow these conventions (both for the convenience of the reader, and so we can maybe write scripts to extract special-purpose indexes): -->
+<!-- 1. refer to menu options in this way: choose "File" > "Close". -->
+<!-- 2. always follow a menu option that has a keyboard equivalent with ", accessible from the keyboard with <keystroke>". -->
+<!-- 3. use all lowercase when describing keystrokes, and list modifiers first, and in alphabetical order. -->
+<!-- 4. until we have a better solution, always give Linux keystrokes. -->
+<!-- 5. remember to mention any pop-up menu the option is also available from. -->
+<!-- 6. link to configuration documentation with the formula "There's more on [configuring subject](#configuration-anchor) later." -->
+<!-- 7. If you modify any headers, remember to run the table-of-contents regeneration (there's a script embedded in a comment below). -->
+<!-- Feel free to add other useful conventions. -->
+
+
+# Evergreen User Manual
+
+_Note: the keystrokes in this manual correspond to the Linux version. Some
+keystrokes may be slightly different on Cygwin or Mac OS, to better fit
+that platform._
+
+
+<!---
+To generate a table of contents for this file, run the following:
+
+
+grep '^##' EvergreenManual.md | (while read line; do
+  while [ "${line##\#\#\#}" != "${line}" ]; do
+    echo -n "    "
+    line="${line##\#}"
+  done
+  line="${line##\#\# }"
+  link=$(echo "$line" | sed -e 's/[\(\)]//g' | tr 'A-Z _' 'a-z--')
+  echo "*   [$line](#$link)"
+done)
+
+Of course, we really ought to be able to just write some token, and markdown
+would generate a TOC for us, but bizarrely, github's markdown processing
+doesn't do that.
+--->
+
+*   [Workspaces](#workspaces)
+    *   [Workspace Indexing](#workspace-indexing)
+*   [Opening Files](#opening-files)
+    *   [Open Quickly](#open-quickly)
+    *   [Find in Files](#find-in-files)
+    *   [Creating a New File](#creating-a-new-file)
+*   [Regular Expressions](#regular-expressions)
+*   [Navigation](#navigation)
+    *   [Basic Navigation](#basic-navigation)
+    *   [Find](#find)
+    *   [Symbols (Tags)](#symbols-tags)
+    *   [Go to Line](#go-to-line)
+*   [Selection](#selection)
+*   [Editing](#editing)
+    *   [Basic Editing](#basic-editing)
+    *   [Find/Replace](#find/replace)
+    *   [Indentation](#indentation)
+    *   [Sorting](#sorting)
+*   [Windows](#windows)
+*   [Building Projects](#building-projects)
+    *   [Basic Building](#basic-building)
+    *   [Checking For Lint](#checking-for-lint)
+*   [Command-line Use](#command-line-use)
+    *   [Launching Evergreen](#launching-evergreen)
+    *   [Opening Files](#opening-files)
+    *   [Creating a new Workspace](#creating-a-new-workspace)
+    *   [Closing a Workspace](#closing-a-workspace)
+*   [Documentation](#documentation)
+*   [Configuration](#configuration)
+    *   [Preferences](#preferences)
+    *   [Scripts](#scripts)
+    *   [Properties](#properties)
+    *   [Advanced Indexing](#advanced-indexing)
+    *   [Lint Checkers](#lint-checkers)
+    *   [Boilerplate Generation](#boilerplate-generation)
+    *   [Right-hand Margins](#right-hand-margins)
+    *   [Build Tools](#build-tools)
+    *   [External Tools](#external-tools)
+
+## Workspaces
+
+Some simple text editors work primarily on one file at a time. Some
+IDEs effectively require that your project be created and managed by
+them. Evergreen falls somewhere in between. If you work primarily with
+single files, Evergreen may seem cumbersome; if, on the other hand, you
+primarily work on projects at least large enough to have more than one
+directory of source, you should find Evergreen comfortably lightweight.
+
+You will, however, need to learn about and create "workspaces". Creating
+a workspace is basically just telling Evergreen the root directory of
+a project. That's probably the directory with the top-level build file
+(`Makefile` or `build.xml` or whatever). Evergreen will
+automatically choose a name for the workspace, but you can override it;
+useful if your projects are all stored in Subversion repositories and
+you choose the checked-out 'trunk' directory as the root of each one. The
+name is for your convenience, and you can change it later.
+
+A workspace is also a way to work on multiple projects in the same
+editor. You can have as many workspaces as you like, and each will have
+its own tab in the main window.
+
+To create a workspace, choose "Workspace" > "New Workspace..." from the
+menu. A dialog will appear where you can choose a root directory, maybe
+customize the workspace's name, and maybe choose a custom build target
+(described later).
 
-<!--Anyone can edit this file, but try to follow these conventions (both for the convenience of the reader, and so we can maybe write scripts to extract special-purpose indexes): -->
-<!--1. refer to menu options in this way: choose "File" > "Close". -->
-<!--2. always follow a menu option that has a keyboard equivalent with ", accessible from the keyboard with <keystroke>". -->
-<!--3. use all lowercase when describing keystrokes, and list modifiers first, and in alphabetical order. -->
-<!--4. until we have a better solution, always give Linux keystrokes. -->
-<!--5. remember to mention any pop-up menu the option is also available from. -->
-<!--6. link to configuration documentation with the formula "There's more on <a href="#configuration-anchor">configuring subject</a> later." -->
-<!--Feel free to add other useful conventions. -->
+Each workspace gets a tab. You can switch between workspaces by clicking
+on the tab or, for the first ten workspaces, jump to the <i>n</i>th
+workspace with alt-<i>n</i> (where <i>n</i> goes from 1 to 9 and then
+to 0, so that keyboard order matches tab order). You can also move to
+the previous and next workspaces from the keyboard with control-shift-[
+and control-shift-].
 
-<!-- Test locally with:
+If you need to change a workspace's root, name, or build target at any
+time, choose "Workspace" > "Edit Workspace..." from the menu. This option
+is also available by right-clicking on a workspace's tab.
 
-       ~/Projects/salma-hayek/bin/ssi.rb www/manual.html > /tmp/manual.html
-       gnome-open /tmp/manual.html
--->
+If you no longer need a workspace, select that workspace and choose
+"Workspace" > "Close Workspace" from the menu. This option is also
+available by right-clicking on a workspace's tab. Closing a workspace
+does not affect the files and directories in that workspace; it simply
+makes Evergreen forget about them. Everything is still there on disk
+unless you remove it yourself.
 
-<h1>Evergreen User Manual</h1>
+Workspace configuration is stored in Evergreen's dot-directory in your
+home directory, not under the workspace root itself, so you don't need
+to worry about telling your version control system to ignore anything.
 
-<p><i>(Note: the keystrokes in this manual correspond to the Linux version. Some keystrokes may be slightly different on Cygwin or Mac OS, to better fit that platform.)</i>
+If you want a workspace's root to be a directory that contains a
+collection of related projects, it can sometimes be useful to create a
+simple Makefile to build all the contained projects.
 
-<p id="generated-toc" class="generate_from_h2"></p>
+### Workspace Indexing
 
-<h2><a name="workspaces">Workspaces</a></h2>
+One reason why Evergreen asks you to name workspaces up front is that
+it indexes all the source files. It doesn't index their content, just
+their names. The index is updated when you start Evergreen, and when
+you manually ask for a rescan. Additionally, if your operating system
+supports applications being notified of filesystem changes, any pertinent
+changes within the workspace will trigger a partial rescan. Note that
+such support may vary by filesystem - for example, normal filesystems
+on Linux support this, but some Fuse-based filesystems do not.
 
-<p>Some simple text editors work primarily on one file at a time. Some IDEs effectively require that your project be created and managed by them. Evergreen falls somewhere in between. If you work primarily with single files, Evergreen may seem cumbersome; if, on the other hand, you primarily work on projects at least large enough to have more than one directory of source, you should find Evergreen comfortably lightweight.
+To ask Evergreen to rescan a workspace, select that workspace and choose
+"Workspace" > "Rescan Files" from the menu. This option is also available
+by right-clicking on a workspace's tab.
+
+Any dialog whose functionality relies on the index will also offer a
+"Rescan" button, accessible from the keyboard with alt-r.
 
-<p>You will, however, need to learn about and create "workspaces". Creating a workspace is basically just telling Evergreen the root directory of a project. That's probably the directory with the top-level build file (<tt>Makefile</tt> or <tt>build.xml</tt> or whatever). Evergreen will automatically choose a name for the workspace, but you can override it; useful if your projects are all stored in Subversion repositories and you choose the checked-out 'trunk' directory as the root of each one. The name is for your convenience, and you can change it later.
+When indexing, symbolic links are followed, even if they point outside
+the workspace directory. This can be useful when working on a few small
+parts of a very large source tree, as it allows you to use symlinks to
+map certain sub-trees into an Evergreen workspace, while avoiding the
+cost of a recursive scan of the entire tree.
 
-<p>A workspace is also a way to work on multiple projects in the same editor. You can have as many workspaces as you like, and each will have its own tab in the main window.
+There's more about [configuring indexing](#advanced-indexing) later.
 
-<p>To create a workspace, choose "Workspace" > "New Workspace..." from the menu. A dialog will appear where you can choose a root directory, maybe customize the workspace's name, and maybe choose a custom build target (described later).
 
-<p>Each workspace gets a tab. You can switch between workspaces by clicking on the tab or, for the first ten workspaces, jump to the <i>n</i>th workspace with alt-<i>n</i> (where <i>n</i> goes from 1 to 9 and then to 0, so that keyboard order matches tab order). You can also move to the previous and next workspaces from the keyboard with control-shift-[ and control-shift-].
+## Opening Files
 
-<p>If you need to change a workspace's root, name, or build target at any time, choose "Workspace" > "Edit Workspace..." from the menu. This option is also available by right-clicking on a workspace's tab.
+There are several ways to open files in Evergreen.
 
-<p>If you no longer need a workspace, select that workspace and choose "Workspace" > "Close Workspace" from the menu. This option is also available by right-clicking on a workspace's tab. Closing a workspace does not affect the files and directories in that workspace; it simply makes Evergreen forget about them. Everything is still there on disk unless you remove it yourself.
 
-<p>Workspace configuration is stored in Evergreen's dot-directory in your home directory, not under the workspace root itself, so you don't need to worry about telling your version control system to ignore anything.
+### Open Quickly
 
-<p>If you want a workspace's root to be a directory that contains a collection of related projects, it can sometimes be useful to create a simple Makefile to build all the contained projects.
+To open a file by name, choose "File" > "Open Quickly..." from the menu,
+accessible from the keyboard with control-o. This option is also available
+by right-clicking in a file.
 
-<h3><a name="workspaces-indexing">Workspace Indexing</a></h3>
+The Open Quickly dialog shows the files in the workspace whose names
+match the [regular expression](#regular-expressions) you type. Hitting
+return will open any selected files in the list.
 
-<p>One reason why Evergreen asks you to name workspaces up front is that it indexes all the source files. It doesn't index their content, just their names. The index is updated when you start Evergreen, and when you manually ask for a rescan. Additionally, if your operating system supports applications being notified of filesystem changes, any pertinent changes within the workspace will trigger a partial rescan. Note that such support may vary by filesystem - for example, normal filesystems on Linux support this, but some Fuse-based filesystems do not.
+If you Open Quickly with a non-empty selection, the regular expression
+will default to the contents of the selection. This is handy if you
+select the name of a Java class, say, and know that it's stored in a
+file with a matching name.
 
-<p>To ask Evergreen to rescan a workspace, select that workspace and choose "Workspace" > "Rescan Files" from the menu. This option is also available by right-clicking on a workspace's tab.
 
-<p>Any dialog whose functionality relies on the index will also offer a "Rescan" button, accessible from the keyboard with alt-r.
+### Find in Files
 
-<p>When indexing, symbolic links are followed, even if they point outside the workspace directory. This can be useful when working on a few small parts of a very large source tree, as it allows you to use symlinks to map certain sub-trees into an Evergreen workspace, while avoiding the cost of a recursive scan of the entire tree.
+To open a file containing a search string, choose "Find" > "Find in
+Files...", accessible from the keyboard with control-shift-g. This
+option is also available by right-clicking in a file. If the selection
+is non-empty, the regular expression will default to the contents of
+the selection.
 
-<p>There's more about <a href="#configuration-indexing">configuring indexing</a> later.
+You can filter on file content or file name in the Find in Files dialog,
+so if you want to find "some_function" but only in .cpp files, for
+example, that's trivial.
 
-<h2><a name="opening">Opening Files</a></h2>
+The results are shown as a tree with branches indicating the directory
+structure, and (assuming you actually specified a regular expression
+for the files' content) with a leaf for every match. Click on a match
+to open the file and jump to the match. The regular expression you used
+in the Find in Files dialog will automatically be applied to the file,
+so you'll be able to use the usual navigation keystrokes to move to
+the other matches in that file without needing to return to the Find in
+Files dialog.
 
-<p>There are several ways to open files in Evergreen.
+Files that seem to contain a definition for the search term will have
+their name shown in bold in the results, so the definition stands out
+from the uses.
 
-<h3><a name="opening-quickly">Open Quickly</a></h3>
 
-<p>To open a file by name, choose "File" > "Open Quickly..." from the menu, accessible from the keyboard with control-o. This option is also available by right-clicking in a file.
+### Creating a New File
 
-<p>The Open Quickly dialog shows the files in the workspace whose names match the <a href="#regexps">regular expression</a> you type. Hitting return will open any selected files in the list.
+To create and open a new "File" > "New File...", accessible from
+the keyboard with control-n. A dialog will prompt you for a pathname,
+defaulting to the directory containing the current file (or the root of
+the workspace if there is no current file).
 
-<p>If you Open Quickly with a non-empty selection, the regular expression will default to the contents of the selection. This is handy if you select the name of a Java class, say, and know that it's stored in a file with a matching name.
+If the file already exists, you're alerted to the fact and the file is
+opened anyway. Otherwise, the file is created.
 
-<h3><a name="opening-find">Find in Files</a></h3>
+The script `evergreen-boilerplate-generator` is run to automatically
+fill the new file with default content (such as the basic "public class
+X { }" boilerplate in Java). There's more on [configuring boilerplate
+generation](#boilerplate-generation) later.
 
-<p>To open a file containing a search string, choose "Find" > "Find in Files...", accessible from the keyboard with control-shift-g. This option is also available by right-clicking in a file. If the selection is non-empty, the regular expression will default to the contents of the selection.
 
-<p>You can filter on file content or file name in the Find in Files dialog, so if you want to find "some_function" but only in .cpp files, for example, that's trivial.
+## Regular Expressions
 
-<p>The results are shown as a tree with branches indicating the directory structure, and (assuming you actually specified a regular expression for the files' content) with a leaf for every match. Click on a match to open the file and jump to the match. The regular expression you used in the Find in Files dialog will automatically be applied to the file, so you'll be able to use the usual navigation keystrokes to move to the other matches in that file without needing to return to the Find in Files dialog.
+Evergreen uses regular expressions all over; if it's asking
+for input, chances are it's asking for a regular expression. You
+can learn about the specific dialect used by reading [Sun's Pattern
+documentation](http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html)
+(also accessible by choosing "Documentation" > "Regular Expression
+Documentation" from the menu).
 
-<p>Files that seem to contain a definition for the search term will have their name shown in bold in the results, so the definition stands out from the uses.
+If you enter an all-lowercase regular expression, Evergreen assumes
+you want a case-insensitive match. Any use of uppercase implies that a
+case-sensitive match. You can use `(?i)` or `(?-i)` to explicitly select
+case (in-)sensitivity.
 
-<h3><a name="opening-new">Creating a New File</a></h3>
+Note that the use of regular expressions even for filename matching
+(where you might otherwise expect to see shell-like "glob" patterns)
+means that `.` matches any character (use `\.` for glob behavior),
+`*` matches zero or more of the preceding character (use `.*`), and `?`
+matches zero or one of the preceding character (use `.`). The regular
+expression anchors `^` and `$` apply to the whole path, so `$` is mainly
+useful for matching only extensions, and `/` is often useful if you're
+trying to match a particular path segment. Don't worry too much about
+all this: in practice, you won't usually need to worry about this;
+most of the time, you'll just type a few literal characters.
 
-<p>To create and open a new "File" > "New File...", accessible from the keyboard with control-n. A dialog will prompt you for a pathname, defaulting to the directory containing the current file (or the root of the workspace if there is no current file).
 
-<p>If the file already exists, you're alerted to the fact and the file is opened anyway. Otherwise, the file is created.
+## Navigation
 
-<p>The script <tt>evergreen-boilerplate-generator</tt> is run to automatically fill the new file with default content (such as the basic "public class X { }" boilerplate in Java). There's more on <a href="#configuration-boilerplate">configuring boilerplate generation</a> later.
+### Basic Navigation
 
-<h2><a name="regexps">Regular Expressions</a></h2>
+The arrow keys move the caret by one character in the relevant
+direction. To move left or right by one word, use control-left and
+control-right.
 
-<p>Evergreen uses regular expressions all over; if it's asking for input, chances are it's asking for a regular expression. You can learn about the specific dialect used by reading <a href="http://java.sun.com/javase/6/docs/api/java/util/regex/Pattern.html">Sun's Pattern documentation</a> (also accessible by choosing "Documentation" > "Regular Expression Documentation" from the menu).
+The home and end keys move to the beginning and end of the current
+line. To move to the beginning or end of the current file, use
+control-home and control-end.
 
-<p>If you enter an all-lowercase regular expression, Evergreen assumes you want a case-insensitive match. Any use of uppercase implies that a case-sensitive match. You can use <tt>(?i)</tt> or <tt>(?-i)</tt> to explicitly select case (in-)sensitivity.
+If the caret is next to a bracket character, control-5 will jump to the
+matching bracket (like % in Vim).
 
-<p>Note that the use of regular expressions even for filename matching (where you might otherwise expect to see shell-like "glob" patterns) means that <tt>.</tt> matches any character (use <tt>\.</tt> for glob behavior), <tt>*</tt> matches zero or more of the preceding character (use <tt>.*</tt>), and <tt>?</tt> matches zero or one of the preceding character (use <tt>.</tt>). The regular expression anchors <tt>^</tt> and <tt>$</tt> apply to the whole path, so <tt>$</tt> is mainly useful for matching only extensions, and <tt>/</tt> is often useful if you're trying to match a particular path segment. Don't worry too much about all this: in practice, you won't usually need to worry about this; most of the time, you'll just type a few literal characters.
+The page up and page down keys move the scroll bar, but not the caret.
 
-<h2><a name="navigation">Navigation</a></h2>
+If you've lost the caret, "Find" > "Scroll to Selection", accessible
+from the keyboard with control-j, will take you back to it.
 
-<h3><a name="navigation-basic">Basic Navigation</a></h3>
 
-<p>The arrow keys move the caret by one character in the relevant direction. To move left or right by one word, use control-left and control-right.
+### Find
 
-<p>The home and end keys move to the beginning and end of the current line. To move to the beginning or end of the current file, use control-home and control-end.
+To search for a string, choose "Find" > "Find..." from the menu,
+accessible with control-f from the keyboard. If there's a selection, it's
+used as the search term. Regardless, you can edit the regular expression
+in the text field that appears at the bottom of the main window.
 
-<p>If the caret is next to a bracket character, control-5 will jump to the matching bracket (like % in Vim).
+All matches in the current file will be highlighted, and tiny notches
+next to the scroll bar will show the distribution of matches throughout
+the file. (You can click on a notch to jump to that match.)
 
-<p>The page up and page down keys move the scroll bar, but not the caret.
+Most conveniently, the keys either side of 'f' can be used to rapidly
+scan backwards and forwards through the matches. Use control-d to move
+to the previous match, and control-g to move to the next match. These
+operations don't wrap, so you can tell when you've hit the first or
+last match. (These operations are also available from the "Find" menu,
+but they're only there to help you learn the keystrokes.)
 
-<p>If you've lost the caret, "Find" > "Scroll to Selection", accessible from the keyboard with control-j, will take you back to it.
+You can keep a find active by dismissing the text field with
+return. (Pressing control-d or control-g also dismisses the text field
+while keeping the find active.)
 
-<h3><a name="navigation-find">Find</a></h3>
+You can cancel the find (and remove the highlighting) by dismissing
+the text field with escape. While a find is active, the matches will
+be updated as you edit the file. The status bar will show the currently
+active find, and the current number of matches.
 
-<p>To search for a string, choose "Find" > "Find..." from the menu, accessible with control-f from the keyboard. If there's a selection, it's used as the search term. Regardless, you can edit the regular expression in the text field that appears at the bottom of the main window.
 
-<p>All matches in the current file will be highlighted, and tiny notches next to the scroll bar will show the distribution of matches throughout the file. (You can click on a notch to jump to that match.)
+### Symbols (Tags)
 
-<p>Most conveniently, the keys either side of 'f' can be used to rapidly scan backwards and forwards through the matches. Use control-d to move to the previous match, and control-g to move to the next match. These operations don't wrap, so you can tell when you've hit the first or last match. (These operations are also available from the "Find" menu, but they're only there to help you learn the keystrokes.)
+If [Exuberant Ctags](http://ctags.sourceforge.net/) is installed, and
+the language you're editing is supported by it, Evergreen will show a
+tree on the right-hand side of the main window. You can click on an item
+in the tree to jump straight to the corresponding line in the source.
 
-<p>You can keep a find active by dismissing the text field with return. (Pressing control-d or control-g also dismisses the text field while keeping the find active.)
+The shape of the icons next to the names tell you what kind of symbol
+they represent: classes (circles), methods/functions (squares), and
+fields/variables (triangles).  Icons for abstract classes or methods
+are hollow.
 
-<p>You can cancel the find (and remove the highlighting) by dismissing the text field with escape. While a find is active, the matches will be updated as you edit the file. The status bar will show the currently active find, and the current number of matches.
+The color of the icons denote their symbol's accessibility: public
+(green), protected (orange), private (red), and default or unknown
+accessibilities (gray).
 
-<h3><a name="navigation-tags">Symbols (Tags)</a></h3>
+Public static symbols have their names in bold.
 
-<p>If <a href="http://ctags.sourceforge.net/">Exuberant Ctags</a> is installed, and the language you're editing is supported by it, Evergreen will show a tree on the right-hand side of the main window. You can click on an item in the tree to jump straight to the corresponding line in the source.
+If you have a "tags" file in the workspace root, you can also jump to
+a tag in a different file. Choose "Find" > "Go to Tag" from the menu,
+accessible with control-t from the keyboard. If there's a selection,
+it's used as the search term. Otherwise, the word around the caret is
+used. If there's a single match, you're taken straight to it. If there
+are multiple matches, you're shown a dialog from which you can choose.
 
-<p>The shape of the icons next to the names tell you what kind of symbol they represent: classes (circles), methods/functions (squares), and fields/variables (triangles).
-Icons for abstract classes or methods are hollow.
+Evergreen currently has no support for creating or updating the "tags"
+file itself, though you could create an [external tool](#external-tools)
+as a work-around.
 
-<p>The color of the icons denote their symbol's accessibility: public (green), protected (orange), private (red), and default or unknown accessibilities (gray).
 
-<p>Public static symbols have their names in bold.
+### Go to Line
 
-<p>If you have a "tags" file in the workspace root, you can also jump to a tag in a different file. Choose "Find" > "Go to Tag" from the menu, accessible with control-t from the keyboard. If there's a selection, it's used as the search term. Otherwise, the word around the caret is used. If there's a single match, you're taken straight to it. If there are multiple matches, you're shown a dialog from which you can choose.
+Choose "Find" > "Go to Line...", accessible from the keyboard with
+control-l, to jump straight to a given line number.
 
-<p>Evergreen currently has no support for creating or updating the "tags" file itself, though you could create an <a href="#configuration-tools">external tool</a> as a work-around.
 
-<h3><a name="navigation-goto">Go to Line</a></h3>
+## Selection
 
-<p>Choose "Find" > "Go to Line...", accessible from the keyboard with control-l, to jump straight to a given line number.
+If a given keystroke moves the caret (see [Basic
+Navigation](#basic-navigation)), holding down shift at the same time
+will extend the selection to the new caret position.
 
-<h2><a name="selection">Selection</a></h2>
+You can also set the selection by pressing the left mouse button at the
+caret position at one end of the desired selection and dragging to the
+other caret position. Alternatively (and more conveniently if you wish
+to select a large amount of text), you can place the caret at one end
+of the desired selection, and shift-click at the other caret position.
 
-<p>If a given keystroke moves the caret (see <a href="#navigation-basic">Basic Navigation</a>), holding down shift at the same time will extend the selection to the new caret position.
+To select the entire file, use "Edit" > "Select All", accessible from
+the keyboard with control-a.
 
-<p>You can also set the selection by pressing the left mouse button at the caret position at one end of the desired selection and dragging to the other caret position. Alternatively (and more conveniently if you wish to select a large amount of text), you can place the caret at one end of the desired selection, and shift-click at the other caret position.
 
-<p>To select the entire file, use "Edit" > "Select All", accessible from the keyboard with control-a.
+## Editing
 
-<h2><a name="editing">Editing</a></h2>
+### Basic Editing
 
-<h3><a name="editing-basic">Basic Editing</a></h3>
+Typing characters inserts them at the caret position. If there's a
+selection, typing replaces the selection.
 
-<p>Typing characters inserts them at the caret position. If there's a selection, typing replaces the selection.
+The backspace key removes the character to the left of the caret (or
+removes the selection). To remove everything to the beginning of the
+current line, use alt-backspace.
 
-<p>The backspace key removes the character to the left of the caret (or removes the selection). To remove everything to the beginning of the current line, use alt-backspace.
+To remove the preceding run of whitespace or non-whitespace, use
+control-backspace. (This is deliberately less eager than Unix shells'
+control-w so that you can use it both to delete words and to tidy up
+whitespace.)
 
-<p>To remove the preceding run of whitespace or non-whitespace, use control-backspace. (This is deliberately less eager than Unix shells' control-w so that you can use it both to delete words and to tidy up whitespace.)
+The delete key removes the character to the right of the caret (or
+removes the selection). Use control-shift-delete or control-shift-k to
+remove the entire line.
 
-<p>The delete key removes the character to the right of the caret (or removes the selection). Use control-shift-delete or control-shift-k to remove the entire line.
+The usual control-x, control-c, control-v behaviors (cut, copy, and
+paste) apply. For the benefit of Windows users, shift-del, ctrl-insert
+and shift-insert also cut, copy and paste on all platforms.
 
-<p>The usual control-x, control-c, control-v behaviors (cut, copy, and paste) apply. For the benefit of Windows users, shift-del, ctrl-insert and shift-insert also cut, copy and paste on all platforms.
+Undo with control-z, redo with control-shift-z. Undo is unlimited,
+but isn't persistent: if you quit, you lose your undo history.
 
-<p>Undo with control-z, redo with control-shift-z. Undo is unlimited, but isn't persistent: if you quit, you lose your undo history.
+To join the next line onto the end of the current line, use
+control-shift-j.
 
-<p>To join the next line onto the end of the current line, use control-shift-j.
 
-<h3><a name="editing-replace">Find/Replace</a></h3>
+### Find/Replace
 
-<p>To perform a find and replace operation on the current file, choose "Find" > "Find/Replace...", accessible from the keyboard with control-r.
+To perform a find and replace operation on the current file, choose
+"Find" > "Find/Replace...", accessible from the keyboard with control-r.
 
-<p>The replacement string in the "Replace With:" field can either be a simple literal, or can refer to the capturing groups in the "Find:" regular expression using <tt>$<i>n</i></tt> where <tt><i>n</i></tt> is the index of the capturing group, starting with <tt>$1</tt>. (Whether or not your regular expression contains capturing groups, <tt>$0</tt> always refers to the entire match.)
+The replacement string in the "Replace With:" field can either be a
+simple literal, or can refer to the capturing groups in the "Find:"
+regular expression using `$<i>n</i>` where `<i>n</i>` is the index of
+the capturing group, starting with `$1`. (Whether or not your regular
+expression contains capturing groups, `$0` always refers to the entire
+match.)
 
-<p>If there's a selection that spans multiple lines, the operation will only apply to those lines. If there's a selection within a single line, that's taken to be the search term.
+If there's a selection that spans multiple lines, the operation will
+only apply to those lines. If there's a selection within a single line,
+that's taken to be the search term.
 
-<p>Matching lines are shown in one list, with the matching substring highlighted. Suggested replacements are shown in a second list, with the replacement substring highlighted. Hovering over a line in either list brings up a tool tip showing the explicit capturing groups (along the lines of <tt>$1="red", $2="0xff0000"</tt>). Put together, these features make it easy to experiment until you've got the right regular expression and the right replacement string.
+Matching lines are shown in one list, with the matching substring
+highlighted. Suggested replacements are shown in a second list, with the
+replacement substring highlighted. Hovering over a line in either list
+brings up a tool tip showing the explicit capturing groups (along the
+lines of `$1="red", $2="0xff0000"`). Put together, these features make
+it easy to experiment until you've got the right regular expression and
+the right replacement string.
 
-<h3><a name="editing-indentation">Indentation</a></h3>
 
-<p>Evergreen will auto-indent as you edit. The exact details vary from language to language.
+### Indentation
 
-<p>If for some reason a line's indentation needs to be fixed, use "Edit" > "Correct Indentation", accessible from the keyboard with control-i.
+Evergreen will auto-indent as you edit. The exact details vary from
+language to language.
 
-<p>When pasting, Evergreen will reindent the pasted text.
+If for some reason a line's indentation needs to be fixed, use "Edit" >
+"Correct Indentation", accessible from the keyboard with control-i.
 
-<h3><a name="editing-sorting">Sorting</a></h3>
+When pasting, Evergreen will reindent the pasted text.
 
-<p>To sort multiple lines, select them and choose "Tools" > "Sort". To remove any duplicates at the same time, choose "Tools" > "Sort and Remove Duplicates".
 
-<h2><a name="windows">Windows</a></h2>
+### Sorting
 
-<p>Each workspace's tab contains zero or more "windows" for editing files. When a new file is opened in a given workspace, a new window is inserted taking half the space of the current largest window.
+To sort multiple lines, select them and choose "Tools" > "Sort". To
+remove any duplicates at the same time, choose "Tools" > "Sort and
+Remove Duplicates".
 
-<p>You can cause a window to expand to take up all available space (shrinking all other windows) by double-clicking on the title bar, or by choosing "View" > "Expand Window", accessible from the keyboard with control-1.
 
-<p>You can drag a window's title bar to make the window take more or less space.
+## Windows
 
-<p>A window's title bar shows the file's pathname on the left, and has a close button on the right. You can also use "File" > "Close", accessible from the keyboard with control-w. A file whose content has been edited since it was last saved has a red close button, and you'll be shown a patch and asked if you really want to throw away those changes.
+Each workspace's tab contains zero or more "windows" for editing
+files. When a new file is opened in a given workspace, a new window is
+inserted taking half the space of the current largest window.
 
-<p>A window's title bar may also contain a double-headed arrow next to the close button. The presence of this button indicates that the file has a counterpart file (if it's a C++ source file, probably the corresponding header file, for example). To open the counterpart file, click the button, or choose "View" > "Switch to Header/Source", accessible from the keyboard with control-shift-p.
+You can cause a window to expand to take up all available space (shrinking
+all other windows) by double-clicking on the title bar, or by choosing
+"View" > "Expand Window", accessible from the keyboard with control-1.
 
-<p>To cycle back and forth between windows, click on them with the mouse, or use "View" > "Next Window", accessible from the keyboard with control-`, and "View" > "Previous Window", accessible from the keyboard with control-shift-`.
+You can drag a window's title bar to make the window take more or
+less space.
 
-<h2><a name="build">Building Projects</a></h2>
+A window's title bar shows the file's pathname on the left, and has a
+close button on the right. You can also use "File" > "Close", accessible
+from the keyboard with control-w. A file whose content has been edited
+since it was last saved has a red close button, and you'll be shown a
+patch and asked if you really want to throw away those changes.
 
-<h3><a name="build-basic">Basic Building</a></h3>
+A window's title bar may also contain a double-headed arrow next to the
+close button. The presence of this button indicates that the file has a
+counterpart file (if it's a C++ source file, probably the corresponding
+header file, for example). To open the counterpart file, click the button,
+or choose "View" > "Switch to Header/Source", accessible from the keyboard
+with control-shift-p.
 
-<p>To build the current project, use "Workspace" > "Build Project", accessible from the keyboard with control-b. Evergreen will search up from the directory containing the current file until it finds build instructions (by default, <tt>Makefile</tt> or <tt>build.xml</tt>). It will run the appropriate build tool in that directory. This works great if you have a single file of build instructions, at the top of your project. If you have, say, makefiles at multiple levels, you'll have to bear in mind that what file you have selected when you start a build will influence which subtree of your project is rebuilt. This is sometimes useful (because projects large enough to have multiple sets of build instructions are usually large enough to be too expensive to totally rebuild), but it's sometimes annoying (because at some point you may want to rebuild a larger part of the system than the part you're currently working on). Two common workarounds are to have the top-level makefile open, and start a build from there when need be, or to use the shell to do top-level builds.
+To cycle back and forth between windows, click on them with the mouse, or
+use "View" > "Next Window", accessible from the keyboard with control-`,
+and "View" > "Previous Window", accessible from the keyboard with
+control-shift-`.
 
-<p>To build the equivalent "test" target, use "Workspace" > "Build and Test Project", accessible from the keyboard with control-shift-b. This behaves the same as "Build Project" but adds <tt>" test"</tt> to the end of the command line.
 
-<p>To see what build instructions Evergreen would use (or to edit them), choose "File" > "Open Makefile".
+## Building Projects
 
-<p>Build output appears in a new window. Error messages that use grep(1)-style filename:line: output will be hyperlinked so you can jump straight to the source. You can clear the build output and close the window with "Tools" > "Clear Errors", accessible from the keyboard with control-k.
+### Basic Building
 
-<p>There's more on <a href="#configuration-build">configuring custom build tools</a> later.
+To build the current project, use "Workspace" > "Build Project",
+accessible from the keyboard with control-b. Evergreen will search up
+from the directory containing the current file until it finds build
+instructions (by default, Makefile or build.xml). It will run the
+appropriate build tool in that directory. This works great if you have
+a single file of build instructions, at the top of your project. If you
+have, say, makefiles at multiple levels, you'll have to bear in mind that
+what file you have selected when you start a build will influence which
+subtree of your project is rebuilt. This is sometimes useful (because
+projects large enough to have multiple sets of build instructions are
+usually large enough to be too expensive to totally rebuild), but it's
+sometimes annoying (because at some point you may want to rebuild a larger
+part of the system than the part you're currently working on). Two common
+workarounds are to have the top-level makefile open, and start a build
+from there when need be, or to use the shell to do top-level builds.
 
-<h3><a name="build-lint">Checking For Lint</a></h3>
+To build the equivalent "test" target, use "Workspace" > "Build and
+Test Project", accessible from the keyboard with control-shift-b. This
+behaves the same as "Build Project" but adds " test" to the end of the
+command line.
 
-<p>Many languages have a "lint" tool that checks source code for problems that the compiler may not warn about. Some groups use lint tools to check for adherence to a particular coding style. Evergreen will run a lint check on the current file if you choose "Tools" > "Check For Lint", accessible from the keyboard with control-shift-l. Any output will appear in a build output window, and can be disposed of in the usual manner. There's more on <a href="#configuration-lint">configuring custom lint checkers</a> later.
+To see what build instructions Evergreen would use (or to edit them),
+choose "File" > "Open Makefile".
 
-<h2><a name="cli">Command-line Use</a></h2>
+Build output appears in a new window. Error messages that use
+grep(1)-style filename:line: output will be hyperlinked so you can
+jump straight to the source. You can clear the build output and close
+the window with "Tools" > "Clear Errors", accessible from the keyboard
+with control-k.
 
-<h3><a name="cli-launch">Launching Evergreen</a></h3>
+There's more on [configuring custom build tools](#build-tools) later.
 
-<p>Normally, you'll have an icon on your desktop, your Applications menu, or in your Applications folder (depending on platform) from which you can launch Evergreen, but you can also use the <tt>evergreen</tt> command from the shell.
 
-<h3><a name="cli-open">Opening Files</a></h3>
+### Checking For Lint
 
-<p>The <tt>evergreen</tt> command also lets you tell a running instance to open a file. You can supply addresses such as "file.cpp:12" in order to go straight to line 12 of "file.cpp". To facilitate the easy pasting of entire grep(1) matches collected via selection of the entire line, anything after the address is ignored. For this reason, it is not possible to open more than one file in one command.
+Many languages have a "lint" tool that checks source code for problems
+that the compiler may not warn about. Some groups use lint tools to
+check for adherence to a particular coding style. Evergreen will run
+a lint check on the current file if you choose "Tools" > "Check For
+Lint", accessible from the keyboard with control-shift-l. Any output
+will appear in a build output window, and can be disposed of in the usual
+manner. There's more on [configuring custom lint checkers](#lint-checkers)
+later.
 
-<p>The <tt>--block</tt> option makes the <tt>evergreen</tt> command wait until the user closes the file that was opened. This is useful if you're trying to have a program call on Evergreen to edit a file, for example by setting the EDITOR environment variable. Another command, <tt>edit-and-block</tt> is provided for use with crontab(1), which is too stupid to cope with an editor that takes arguments.
 
-<h3><a name="cli-new-workspace">Creating a new Workspace</a></h3>
+## Command-line Use
 
-<p>Use <tt>evergreen --new-workspace <i>root</i> <i>name</i></tt> to create a workspace with the given root directory and name.
+### Launching Evergreen
 
-<h3><a name="cli-close-workspace">Closing a Workspace</a></h3>
+Normally, you'll have an icon on your desktop, your Applications menu,
+or in your Applications folder (depending on platform) from which you
+can launch Evergreen, but you can also use the `evergreen` command from
+the shell.
 
-<p>Use <tt>evergreen --close-workspace <i>name</i></tt> to close the workspace with the given name.
 
-<h2><a name="documentation">Documentation</a></h2>
+### Opening Files
 
-<p>The "Documentation" menu contains links to various bits of useful documentation on the web, that will open in your regular browser.
+The `evergreen` command also lets you tell a running instance to open
+a file. You can supply addresses such as "file.cpp:12" in order to
+go straight to line 12 of "file.cpp". To facilitate the easy pasting
+of entire grep(1) matches collected via selection of the entire line,
+anything after the address is ignored. For this reason, it is not possible
+to open more than one file in one command.
+
+The `--block` option makes the `evergreen` command wait until the user
+closes the file that was opened. This is useful if you're trying to
+have a program call on Evergreen to edit a file, for example by setting
+the EDITOR environment variable. Another command, `edit-and-block` is
+provided for use with crontab(1), which is too stupid to cope with an
+editor that takes arguments.
+
+
+### Creating a new Workspace
+
+Use `evergreen --new-workspace <i>root</i> <i>name</i>` to create a
+workspace with the given root directory and name.
+
+
+### Closing a Workspace
+
+Use `evergreen --close-workspace <i>name</i>` to close the workspace
+with the given name.
+
+
+## Documentation
+
+The "Documentation" menu contains links to various bits of useful
+documentation on the web, that will open in your regular browser.
+
 
 <!--FIXME: there's plenty to say about the researcher/advisor system. -->
 
-<h2><a name="configuration">Configuration</a></h2>
+## Configuration
 
-<h3><a name="configuration-preferences">Preferences</a></h3>
+### Preferences
 
-<p>There's a preferences dialog available by choosing "Edit" > "Preferences...".
+There's a preferences dialog available by choosing "Edit" > "Preferences...".
 
-<h3><a name="configuration-scripts">Scripts</a></h3>
+### Scripts
 
-<p>Some of the later sections describe customizing Evergreen using external scripts. These can be written in any language you like or can be native binaries for all Evergreen cares. Most communication is via environment variables. Unless otherwise stated, you can expect to have access to:
+Some of the later sections describe customizing Evergreen using external
+scripts. These can be written in any language you like or can be native
+binaries for all Evergreen cares. Most communication is via environment
+variables. Unless otherwise stated, you can expect to have access to:
 
-<p><b>EVERGREEN_CURRENT_DIRECTORY</b> The equivalent of "dirname $EVERGREEN_CURRENT_FILENAME".
-<p><b>EVERGREEN_CURRENT_FILENAME</b> The full pathname of the file containing the caret, if there is a current file.
-<p><b>EVERGREEN_CURRENT_LINE_NUMBER</b> The line number containing the caret, counted from 1, if there is a current file.
-<p><b>EVERGREEN_CURRENT_SELECTION</b> The current selection, if less than 1024 characters. This is a convenience for simple tools/scripts. If you really want to work on the selection, ask for the whole selection to be passed to you on standard input.
-<p><b>EVERGREEN_CURRENT_WORD</b> The word containing the caret.
-<p><b>EVERGREEN_LAUNCHER</b> The path to "evergreen", so you can ask it to open files. (See <a href="#cli">Command-line Use</a>.) This is safer than assuming that "evergreen" is on the path.
-<p><b>EVERGREEN_WORKSPACE_ROOT</b> The root directory of the workspace the command was run from.
+*   **EVERGREEN_CURRENT_DIRECTORY**: The equivalent of
+    `dirname $EVERGREEN_CURRENT_FILENAME`.
+*   **EVERGREEN_CURRENT_FILENAME**: The full pathname of the file containing
+    the caret, if there is a current file.
+*   **EVERGREEN_CURRENT_LINE_NUMBER**: The line number containing the caret,
+    counted from 1, if there is a current file.
+*   **EVERGREEN_CURRENT_SELECTION**: The current selection, if less than 1024
+    characters. This is a convenience for simple tools/scripts. If you really
+    want to work on the selection, ask for the whole selection to be passed
+    to you on standard input.
+*   **EVERGREEN_CURRENT_WORD**: The word containing the caret.
+*   **EVERGREEN_LAUNCHER**: The path to `evergreen`, so you can ask it to open
+    files. (See [Command-line Use](#command-line-use).) This is safer than
+    assuming that `evergreen` is on the path.
+*   **EVERGREEN_WORKSPACE_ROOT**: The root directory of the workspace the 
+    command was run from.
 
-<p>Note that those environment variables relating to a file won't exist if there is no current file.
+Note that those environment variables relating to a file won't exist if
+there is no current file.
 
-<h3><a name="configuration-properties">Properties</a></h3>
+### Properties
 
-<p>Many of the configuration options not presented in the UI are available by setting 'properties'. These are read from the <tt>~/.e.edit.Edit/evergreen.properties</tt> file. If you want to keep your local modifications separate, or share them more conveniently, you can include other files. Say you have a <tt>/home/enh/config/evergreen.properties</tt> file, just add a line <tt>&lt;/home/enh/config/evergreen.properties</tt> to the main file.
+Many of the configuration options not presented in the UI
+are available by setting 'properties'. These are read from the
+`~/.e.edit.Edit/evergreen.properties` file. If you want to keep your local
+modifications separate, or share them more conveniently, you can include
+other files. Say you have a `/home/enh/config/evergreen.properties`
+file, just add a line `&lt;/home/enh/config/evergreen.properties` to
+the main file.
 
-<p>Additionally, Evergreen will try to read <tt>/usr/lib/software.jessies.org/evergreen/evergreen.properties</tt> and then <tt>/usr/local/software.jessies.org/evergreen/evergreen.properties</tt> to pick up system-wide configuration. Your user-specific configuration is read last, so your settings override anything else.
+Additionally, Evergreen will try to read
+`/usr/lib/software.jessies.org/evergreen/evergreen.properties` and then
+`/usr/local/software.jessies.org/evergreen/evergreen.properties` to pick
+up system-wide configuration. Your user-specific configuration is read
+last, so your settings override anything else.
 
-<p>There is a <a href="EvergreenProperties">list of supported properties</a>.
+There is a [list of supported properties](EvergreenProperties).
 
-<h3><a name="configuration-indexing">Advanced Indexing</a></h3>
 
-<p>If Evergreen finds an executable called <tt>echo-local-directories-evergreen-should-not-index</tt> on your path, it will be run at start-up.
-The output is interpreted as a regular expression pattern per line describing the names of directories that Evergreen shouldn't scan when indexing your workspace.
-Evergreen already knows about most version control systems and about the autotools directories, so you shouldn't have to worry about those.
-Evergreen also assumes that there's nothing interesting in "dot directories" (directories whose names begin with a ".").
-The ability to add custom directory patterns is useful in a variety of cases.
-The most common example is when your object files (or your test data, or whatever it is you don't want Evergreen to index/search) live under your workspace root but are segregated into directories with distinctive names.
-You should make sure Evergreen knows the name of the directories containing such files, for performance.
+### Advanced Indexing
 
-<p>If you can't help Evergreen out, perhaps because keep your object files in the same directory as your source, Evergreen will ignore each file one by one.
-This has a similar end result, but it's much less efficient, and it's your time you're wasting.
+If Evergreen finds an executable called
+`echo-local-directories-evergreen-should-not-index` on your path, it will
+be run at start-up.  The output is interpreted as a regular expression
+pattern per line describing the names of directories that Evergreen
+shouldn't scan when indexing your workspace.  Evergreen already knows
+about most version control systems and about the autotools directories,
+so you shouldn't have to worry about those.  Evergreen also assumes
+that there's nothing interesting in "dot directories" (directories whose
+names begin with a ".").  The ability to add custom directory patterns is
+useful in a variety of cases.  The most common example is when your object
+files (or your test data, or whatever it is you don't want Evergreen to
+index/search) live under your workspace root but are segregated into
+directories with distinctive names.  You should make sure Evergreen
+knows the name of the directories containing such files, for performance.
 
-<p>Evergreen already knows about most common build artifacts (object files and their friends) and recognizes them by their filename extension.
-If you have an unusual one (and it isn't already hidden in a directory that Evergreen won't scan) you can add the extension to Evergreen's list in the GUI preferences dialog.
+If you can't help Evergreen out, perhaps because keep your object files
+in the same directory as your source, Evergreen will ignore each file
+one by one.  This has a similar end result, but it's much less efficient,
+and it's your time you're wasting.
 
-<p>Evergreen will also look for <tt>echo-local-extensions-evergreen-should-not-index</tt> on your path. The output is interpreted as a list of filename endings. Filenames whose endings are in the list are not indexed. Normally you'd use the preferences dialog for this, but the script lets you set up site-wide preferences.
+Evergreen already knows about most common build artifacts (object files
+and their friends) and recognizes them by their filename extension.
+If you have an unusual one (and it isn't already hidden in a directory
+that Evergreen won't scan) you can add the extension to Evergreen's list
+in the GUI preferences dialog.
 
-<p>If you think the extension is a common one that Evergreen should automatically ignore, please let us know so that we can add it to the built-in list so everyone benefits.
+Evergreen will also look for
+`echo-local-extensions-evergreen-should-not-index` on your path. The
+output is interpreted as a list of filename endings. Filenames whose
+endings are in the list are not indexed. Normally you'd use the
+preferences dialog for this, but the script lets you set up site-wide
+preferences.
 
-<p>Both <tt>echo-local-directories-evergreen-should-not-index</tt> and <tt>echo-local-extensions-evergreen-should-not-index</tt> are run once for each workspace, when the workspace is scanned or rescanned, with a current directory of the workspace root.
+If you think the extension is a common one that Evergreen should
+automatically ignore, please let us know so that we can add it to the
+built-in list so everyone benefits.
 
-<h3><a name="configuration-lint">Lint Checkers</a></h3>
+Both `echo-local-directories-evergreen-should-not-index` and
+`echo-local-extensions-evergreen-should-not-index` are run once for each
+workspace, when the workspace is scanned or rescanned, with a current
+directory of the workspace root.
 
-<p>If you dislike Evergreen's default choice of lint checker for a given language, or have a lint checker for a language Evergreen doesn't have a default for, you can override or supplement Evergreen's choices.
+
+### Lint Checkers
+
+If you dislike Evergreen's default choice of lint checker for a given
+language, or have a lint checker for a language Evergreen doesn't have
+a default for, you can override or supplement Evergreen's choices.
 Say you have a C++ static analysis tool you want Evergreen to use.
-Add the property <tt>C++.lintChecker=cpplint</tt> (include any necessary arguments).
-The bit before the "." is the value shown for File Type in the File Properties dialog.
-If lint checking for HTML weren't built in, for example, the current behavior could be specified with <tt>XML.lintChecker=tidy -qe</tt>.
-Note that we use the file type mode's name ("XML") rather than, say, the specific file extension or specific dialect.
+Add the property `C++.lintChecker=cpplint` (include any necessary
+arguments).  The bit before the "." is the value shown for File Type
+in the File Properties dialog.  If lint checking for HTML weren't
+built in, for example, the current behavior could be specified with
+`XML.lintChecker=tidy -qe`.  Note that we use the file type mode's name
+("XML") rather than, say, the specific file extension or specific dialect.
 
-<p>We hope to replace this with a GUI for filetype-specific configuration in the future.
 
-<h3><a name="configuration-boilerplate">Boilerplate Generation</a></h3>
+### Boilerplate Generation
 
-<p>You can set the <tt>boilerplateGenerator</tt> property to point to your own script. Use <tt>/usr/bin/evergreen-boilerplate-generator</tt> as a template, but don't be tempted to edit it in place, because it will be overwritten each time you install a newer version of Evergreen. Note that currently, a single script must handle all file types (though you could make that script call solely responsible for deciding which of a variety of other scripts to call to handle the current case).
+You can set the `boilerplateGenerator` property to point to your own
+script. Use `/usr/bin/evergreen-boilerplate-generator` as a template,
+but don't be tempted to edit it in place, because it will be overwritten
+each time you install a newer version of Evergreen. Note that currently,
+a single script must handle all file types (though you could make that
+script call solely responsible for deciding which of a variety of other
+scripts to call to handle the current case).
 
-<h3><a name="configuration-margins">Right-hand Margins</a></h3>
 
-<p>You can tell Evergreen to draw a right-hand margin at any column position (when using a fixed font) on a per-file-type basis. To set the margin to 132 columns for Java, say, set <tt>Java.margin=132</tt>. As with lint checkers above, use the file type mode's name. As an extension, you can set <tt>default.margin</tt> to cover all file types <i>except</i> those you've explicitly set. As a further extension, you can set the margin to -1 to disable the margin for the file type in question (or "default").
+### Right-hand Margins
 
-<h3><a name="configuration-build">Build Tools</a></h3>
+You can tell Evergreen to draw a right-hand margin at any column position
+(when using a fixed font) on a per-file-type basis. To set the margin to
+132 columns for Java, say, set `Java.margin=132`. As with lint checkers
+above, use the file type mode's name. As an extension, you can set
+`default.margin` to cover all file types <i>except</i> those you've
+explicitly set. As a further extension, you can set the margin to -1 to
+disable the margin for the file type in question (or "default").
 
-<p>If you don't use make(1) or ant(1), Evergreen has limited support for alternatives. You can set the <tt>build.<i>file</i>=<i>tool</i></tt> properties to educate it.
 
-<p>For example, to add support for calling mk(1) when Evergreen finds a <tt>mkfile</tt>, you'd use <tt>build.mkfile=mk</tt>.
+### Build Tools
 
-<p>Your tool will be started in the directory containing the build instructions. You may find it necessary to actually call a script that works out the appropriate arguments for the real build tool.
+If you don't use make(1) or ant(1), Evergreen has limited support for
+alternatives. You can set the `build.<i>file</i>=<i>tool</i>` properties
+to educate it.
 
-<p>If you think the tool is a common one that Evergreen should automatically support, please let us know so that we can add it to the built-in list so everyone benefits.
+For example, to add support for calling mk(1) when Evergreen finds a
+`mkfile`, you'd use `build.mkfile=mk`.
 
-<h3><a name="configuration-tools">External Tools</a></h3>
+Your tool will be started in the directory containing the build
+instructions. You may find it necessary to actually call a script that
+works out the appropriate arguments for the real build tool.
 
-<p>You can add your own tools to the "Tools" menu, and optionally to the pop-up menu.
+If you think the tool is a common one that Evergreen should automatically
+support, please let us know so that we can add it to the built-in list
+so everyone benefits.
 
-<p>On launch, Evergreen scans the <tt>~/.e.edit.Edit/tools/</tt> directory. The scan is recursive and will follow symbolic links (so you can keep your tools elsewhere, under version control). The files are sorted by filename before being presented to the user, so use the Unix rc.d trick of prepending a number if you want meaningful names but non-alphabetic ordering.
 
-<p>Additionally, Evergreen will try to scan <tt>/usr/lib/software.jessies.org/evergreen/tools/</tt> and then <tt>/usr/local/software.jessies.org/evergreen/tools/</tt> to pick up system-wide configuration.
+### External Tools
 
-<p>Each file is parsed as a newline-separated sequence of key=value pairs.
+You can add your own tools to the "Tools" menu, and optionally to the
+pop-up menu.
 
-<p>A file containing just the line <tt>name=&lt;separator&gt;</tt> will appear as a separator.
+On launch, Evergreen scans the `~/.e.edit.Edit/tools/` directory. The scan
+is recursive and will follow symbolic links (so you can keep your tools
+elsewhere, under version control). The files are sorted by filename before
+being presented to the user, so use the Unix rc.d trick of prepending
+a number if you want meaningful names but non-alphabetic ordering.
 
-<p>The minimum information needed for an actual tool is a name and a command. You can add a keyboard equivalent if you like, either a function key or a single character; in the latter case, the keystroke will be control-shift-<i>letter</i>. To add a mnemonic, insert an underscore before the relevant character in the name property.
+Additionally, Evergreen will try to scan
+`/usr/lib/software.jessies.org/evergreen/tools/` and then
+`/usr/local/software.jessies.org/evergreen/tools/` to pick up system-wide
+configuration.
 
-<p>All tools and separators appear on the "Tools" menu. There's plenty of room there, but space on the pop-up menu is at a premium. The boolean <tt>showOnPopUpMenu</tt> determines whether a given tool or separator also appears on the pop-up menu.
+Each file is parsed as a newline-separated sequence of key=value pairs.
+
+A file containing just the line `name=&lt;separator&gt;` will appear as
+a separator.
+
+The minimum information needed for an actual tool is a name and a
+command. You can add a keyboard equivalent if you like, either a function
+key or a single character; in the latter case, the keystroke will be
+control-shift-<i>letter</i>. To add a mnemonic, insert an underscore
+before the relevant character in the name property.
+
+All tools and separators appear on the "Tools" menu. There's plenty of
+room there, but space on the pop-up menu is at a premium. The boolean
+`showOnPopUpMenu` determines whether a given tool or separator also
+appears on the pop-up menu.
 
 <!--FIXME: this would probably be clearer as a table. -->
 
-<p>The first character of the command can be '!', '|', '&lt;', or '&gt;':
+The first character of the command can be '!', '|', '&lt;', or '&gt;':
 <blockquote>
-<p>'!' simply executes the command with nothing on stdin, and stdout/stderr sent to a "Build Output" window.
-<p>'|' executes the command with stdin containing the selection (or the whole document if there's no selection), and replaces the selection with (or inserts) stdout/stderr.
-<p>'&lt;' executes the command with nothing on stdin, and stdout/stderr inserted at the caret.
-<p>'&gt;' executes the command with stdin containing the selection (or the whole document if there's no selection), and stdout/stderr sent to a "Build Output" window.
+'!' simply executes the command with nothing on stdin, and stdout/stderr sent to a "Build Output" window.
+'|' executes the command with stdin containing the selection (or the whole document if there's no selection), and replaces the selection with (or inserts) stdout/stderr.
+'&lt;' executes the command with nothing on stdin, and stdout/stderr inserted at the caret.
+'&gt;' executes the command with stdin containing the selection (or the whole document if there's no selection), and stdout/stderr sent to a "Build Output" window.
 </blockquote>
 
-<p>Here's what you could store in a file (<tt>wc.tool</tt>, say) to make f5 run wc on the current file:
-<pre>
+Here's what you could store in a file (`wc.tool`, say) to make f5 run
+wc on the current file:
+
+```
 name=wc current file
 command=!wc $EVERGREEN_CURRENT_FILENAME
 keyboardEquivalent=f5
-</pre>
+```
 
-<p>If you work on scripts that take no arguments, and would like to be able to run them from the editor (with clickable links in any stack traces that are output, taking you back to the source), you can use something like this:
-<pre>
+If you work on scripts that take no arguments, and would like to be able
+to run them from the editor (with clickable links in any stack traces
+that are output, taking you back to the source), you can use something
+like this:
+
+```
 name=Execute Current File
 command=!$EVERGREEN_CURRENT_FILENAME
 keyboardEquivalent=f3
-</pre>
+```
 
-<p>Here's how you'd make control-shift-e insert the current date (with mnemonic 'D'):
-<pre>
+Here's how you'd make control-shift-e insert the current date (with mnemonic 'D'):
+
+```
 name=Insert _Date
 command=&lt;date --iso
 keyboardEquivalent=e
-</pre>
+```
 
-<p>There are also other boolean settings. You can cause the "some files are unsaved" dialog to appear by setting <tt>checkEverythingSaved=true</tt>. You can disable a tool if there's no current file with <tt>needsFile=true</tt>.
+There are also other boolean settings. You can cause the "some files are
+unsaved" dialog to appear by setting `checkEverythingSaved=true`. You
+can disable a tool if there's no current file with `needsFile=true`.
 
-<p>If you have a suitable icon in, say, <tt>/usr/share/icons/Tango/24x24/apps/user-info.png</tt>, you can set it with <tt>icon=/usr/share/icons/Tango/24x24/apps/user-info.png</tt>. Additionally, on Linux you can request one of the <a href="http://library.gnome.org/devel/gtk/stable/gtk-Stock-Items.html">GTK+ stock icons</a> thus: <tt>stockIcon=gtk-clear</tt>.
+If you have a suitable icon in, say,
+`/usr/share/icons/Tango/24x24/apps/user-info.png`, you can set it with
+`icon=/usr/share/icons/Tango/24x24/apps/user-info.png`. Additionally,
+on Linux you can request one of the [GTK+ stock
+icons](http://library.gnome.org/devel/gtk/stable/gtk-Stock-Items.html)
+thus: `stockIcon=gtk-clear`.
