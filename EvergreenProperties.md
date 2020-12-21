@@ -37,7 +37,7 @@ config directory. To open the properties file, do one of the following:
     program will be run with the saved filename as argument.
 *   `default.linkRegexp.<regexp>=<link>` - Language-agnostic rule for
     highlighting specific patterns as hyperlinks (eg links to bug databases).
-    See the [link regexps section](#link_regexp) for details.
+    See the [link regexps section](#link-regexps) for details.
 
 
 ### FileType-Specific
@@ -54,7 +54,7 @@ margin for C++, but 100 chars for Java.
     argument.
 *   `<language>.linkRegexp.<regexp>=<link>` - Language-specific rule for
     highlighting specific patterns as hyperlinks (eg links to bug databases).
-    See the [link regexps section](#link_regexp) for details.
+    See the [link regexps section](#link-regexps) for details.
 
 
 ### Build Tools
@@ -72,7 +72,34 @@ script to run by setting a property:
     and `<filename>` is present in the directory (or in a parent directory).
 
 
-### Link Regexps {#link_regexp}
+### Unit Test Files
+
+Evergreen has support for finding your unit test files, and quickly opening
+them. However, you have to configure this, as choices on the naming and location
+of unit test files are quite varied. The location mapping is defined by
+regexp mappings configured with the `testFilenameMapping.` prefix. In general:
+
+*   `testFilenameMapping.<regexp>=<replacement>` - If a filename matches
+    `<regexp>`, the test file will be sought by looking for `<replacement>`.
+
+For example, if our source code is set up such that C++ files have a `.cc`
+extension, and their corresponding test files will be named `..._test.cc`,
+we might write:
+
+```
+testFilenameMapping.(.*)\.cc=$1_test.cc
+```
+
+If, on the other hand, we use a subdirectory for java tests such that the test
+for `foo/MyClass.java` will be found in `foo/tests/TestMyClass.java`, we could
+write:
+
+```
+testFilenameMapping.(.*)/([^/.]+)\.java=$1/tests/Test$2.java
+```
+
+
+### Link Regexps
 
 Evergreen allows you to configure language-specific and -agnostic regexp
 patterns which, when matched, highlight the selected text and turn it into a
@@ -156,4 +183,4 @@ quite enough for what we need. The regexp must contain *two* capturing groups.
 The first capturing group is the part of the text that should be highlighted;
 the second is the part which is substituted into the URL.
 
-Please see the examples in the [link regexps section](#link_regexp).
+Please see the examples in the [link regexps section](#link-regexps).
