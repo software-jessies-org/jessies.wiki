@@ -266,7 +266,8 @@ matching bracket (like % in Vim).
 The page up and page down keys move the scroll bar, but not the caret.
 
 If you've lost the caret, "Find" > "Scroll to Selection", accessible
-from the keyboard with control-j, will take you back to it.
+from the keyboard with control-j, will take you back to it. It will also
+briefly display a massive red arrow pointing to where the caret is.
 
 
 ### Find
