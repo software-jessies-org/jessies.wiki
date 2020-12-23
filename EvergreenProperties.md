@@ -139,6 +139,17 @@ show up, and you'll get a lot of spammy log messages. If it contains only one
 matching group, the hyperlink will link to the
 [Error: Group Count](#error-group-count) section on this page.
 
+The %s field is URL-encoded, so it can safely include any character.
+That causes a problem for section references.
+https://github.com/software-jessies-org/jessies/wiki/%45vergreenProperties
+points to this page 
+and https://github.com/software-jessies-org/jessies/wiki/EvergreenProperties#link-regexps
+points to a section in this page
+but URL-encoding the # results in
+https://github.com/software-jessies-org/jessies/wiki/EvergreenProperties%23link-regexps
+which tries to create a new page.
+The solution is an optional third group, for a section label that will be appended, URL-encoded, following a # that isn't URL-encoded.
+
 
 ## Languages
 
@@ -179,7 +190,7 @@ grep 'public static final FileType' salma-hayek/src/e/ptextarea/FileType.java \
 
 If you were sent here by a link you tried to configure in Evergreen, then this
 message is to let you know that the syntax of your regular expression isn't
-quite enough for what we need. The regexp must contain *two* capturing groups.
+quite enough for what we need. The regexp must contain at least *two* capturing groups.
 The first capturing group is the part of the text that should be highlighted;
 the second is the part which is substituted into the URL.
 
