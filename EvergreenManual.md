@@ -571,6 +571,15 @@ variables. Unless otherwise stated, you can expect to have access to:
     the caret, if there is a current file.
 *   **EVERGREEN_CURRENT_LINE_NUMBER**: The line number containing the caret,
     counted from 1, if there is a current file.
+*   **EVERGREEN_CURRENT_CHAR_OFFSET**: The offset (from 0) of the current caret
+    position within the current line. The offset is measured in complete
+    characters, not bytes.
+*   **EVERGREEN_SELECTION_END_LINE_NUMBER**: The line number containing the end
+    of the selection. If there is no selection, this is the same as
+    **EVERGREEN_CURRENT_LINE_NUMBER**.
+*   **EVERGREEN_SELECTION_END_CHAR_OFFSET**: The offset (from 0) of the end
+    of the selection, measured in full characters. If there is no selection,
+    this is the same as **EVERGREEN_CURRENT_CHAR_OFFSET**.
 *   **EVERGREEN_CURRENT_SELECTION**: The current selection, if less than 1024
     characters. This is a convenience for simple tools/scripts. If you really
     want to work on the selection, ask for the whole selection to be passed
