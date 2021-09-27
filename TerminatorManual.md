@@ -37,6 +37,20 @@ Terminator supports 'alternate buffers', used by programs such as vim and less t
 
 However, with Terminator you can flip easily between the alternative buffer and normal mode, in case you need some information not currently displayed. For example, if you need something emacs was showing until you quit it, you can flip back to the alternative buffer and copy it out. To switch between the current and alternative buffers, use "View" > "Switch Buffer", accessible from the keyboard with alt-s. This will hide the cursor, and any typing on your part will flip you straight back to the normal view.
 
+## Remote Clipboard Support
+
+Many users spend much time logged into remote systems and a lot of time working in a hybrid mode where part of the work
+is happening locally and part is happening remotely, or alternatively, you may be working across two remote systems.
+In such contexts it is quite frustrating that you can't easily have a clipboard that works across all of them without
+manually selecting text. Fortunately ANSI defines escape sequences for manipulating the clipboard, and this means that
+after enabling it in preferences, you can have all your sessions - whether remote or local - working with the
+same clipboard contents. See [this blog post](https://jdhao.github.io/2021/01/05/nvim_copy_from_remote_via_osc52/) 
+for some more information about how this is used and why it is useful. Please note that it is **disabled by default**
+because some people perceive it as a security risk, and generally it would be wise not to have it enabled if you
+are SSH'ing to hostile or untrusted servers, since they will be able to put literally anything into your clipboard
+without you knowing.
+
+
 ## Logging
 
 Terminator logs all terminal output, including escape sequences.
