@@ -90,4 +90,4 @@ Costantino Cerbo added the close icons to tabs.
 
 Ben Longbons rewrote the style attributes code, adding support for 256-color mode and konsole-compatible 24-bit color.
 
-Simon Sadedin added support for block selection when dragging with the Ctrl key.
+Simon Sadedin added support for block selection when dragging with the Ctrl key and remote clipboard support.
