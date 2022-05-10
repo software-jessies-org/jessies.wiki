@@ -12,3 +12,7 @@ For me, today, the most recent offerings are at the top, but I may have told Dri
 | <code>SJO&lt;product&gt;\_&lt;architecture&gt;.pkg</code> | that rarest of beasts, a Solaris installer |
 
 The migration from code.google.com was for reasons explained at https://code.google.com/p/support/wiki/DownloadsFAQ.
+
+macOS installation has been particularly troublesome.
+You need to right click on the .zip file to get a Download option, then follow the advice from https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac because your download didn't come from the "Mac App Store".
+You will need to have installed a Java JRE.
